@@ -1,0 +1,59 @@
+---
+layout: base.njk
+---
+{%- set zip = site.repo + "/releases/download/" + release + "/" + release + ".zip" %}
+{%- set bug = site.repo + "/issues/new?title=" + ("[" + title + " " + (version or "") + "] " | urlencode) + "&body=" + ("What happened:\n\nWhere in the game (stage, 1 or 2 players):\n\nEmulator or console:\n\nPatch version: " + (version or "") | urlencode) %}
+{%- macro todo(what) %}TODO: {{ what }}{% endmacro %}
+<article class="hack">
+<header>
+  <h1>{{ title | twoLines | safe }}</h1>
+  <p class="pitch">{{ pitch or todo("one-line pitch") }}</p>
+  <p class="actions">
+    {% if release %}<a class="button" href="{{ zip }}">Download {{ version }}</a>{% else %}<span>TODO: download link</span>{% endif %}
+    <a href="{{ bug }}">Report a bug</a>
+    <span>For {{ console or todo("console") }}, released <time datetime="{{ page.date | isoDay }}">{{ page.date | day }}</time></span>
+  </p>
+</header>
+<div class="shots">
+{% if clip %}<video src="/assets/shots/{{ page.fileSlug }}/{{ clip }}" controls muted loop playsinline preload="metadata"></video>{% endif %}
+{%- for s in shots %}
+<img src="/assets/shots/{{ page.fileSlug }}/{{ s.file }}" alt="{{ s.alt }}" width="512" height="{{ 478 if console == 'SNES' else 480 }}"{% if loop.index > 1 %} loading="lazy"{% endif %}>
+{%- endfor %}
+{% if not shots and not clip %}<p>TODO: screenshot or clip</p>{% endif %}
+</div>
+<div class="text">
+{{ content | keys | safe }}
+{% if "<h2>Features" not in content %}<h2>Features</h2><p>TODO: features</p>{% endif %}
+{% if "<h2>Controls" not in content %}<h2>Controls</h2><p>TODO: controls</p>{% endif %}
+<h2 id="rom">The ROM you need</h2>
+<p><strong>{{ rom.game or todo("exact ROM version") }}</strong></p>
+<table class="rom">
+  <tr><th>Format</th><td>{{ rom.format or todo("format") }}</td></tr>
+  <tr><th>Size</th><td>{{ rom.size or todo("size") }}</td></tr>
+  <tr><th>CRC32</th><td>{{ rom.crc32 or todo("CRC32") }}</td></tr>
+  {% if rom.headerless %}<tr><th>CRC32 without header</th><td>{{ rom.headerless }}</td></tr>{% endif %}
+  <tr><th>MD5</th><td>{{ rom.md5 or todo("MD5") }}</td></tr>
+  <tr><th>SHA-1</th><td>{{ rom.sha1 or todo("SHA-1") }}</td></tr>
+</table>
+{% if rom.note %}<p>{{ rom.note }}</p>{% endif %}
+{% if rom.crc32 %}<div class="check" data-crc="{{ rom.crc32 }}" data-patched="{{ (rom.patched or []) | join(' ') }}" data-headerless="{{ rom.headerless }}" hidden>
+  <label class="button">Check your ROM<input type="file"></label>
+  <p class="screen" aria-hidden="true"><span class="typing"></span></p>
+  <p class="skip" role="status"></p>
+</div>
+<script type="module" src="/assets/check-rom.js"></script>{% endif %}
+<h2>How to patch</h2>
+<ol>
+  <li>{% if release %}<a href="{{ zip }}">Download the zip</a>{% else %}Download the zip{% endif %} and unpack it.</li>
+  <li>Make a copy of your original ROM and <a href="#rom">check that it's the right one</a>.</li>
+  <li>Open <a href="https://www.marcrobledo.com/RomPatcher.js/">ROM Patcher JS</a>, which runs in your browser{% if ".bps" in patch %}, or <a href="https://github.com/Alcaro/Flips">Floating IPS</a>. Lunar IPS can't read this patch{% else %}, <a href="https://github.com/Alcaro/Flips">Floating IPS</a> or Lunar IPS{% endif %}.</li>
+  <li>Apply <strong>{{ patch or todo("patch file name") }}</strong> to the copy and play the result.</li>
+</ol>
+{% if patch_note %}<p>{{ patch_note }}</p>{% endif %}
+<p>{{ tested or todo("which emulators this was tested in") }}</p>
+<h2>Credits</h2>
+<p>{{ credits or todo("credits") }}</p>
+<h2>Found a bug?</h2>
+<p><a href="{{ bug }}">Report it on GitHub</a> or message {{ site.discord }} on Discord.</p>
+</div>
+</article>

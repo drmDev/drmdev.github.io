@@ -1,0 +1,42 @@
+{
+  "name": "NescapePlan",
+  "url": "https://drmdev.github.io",
+  "description": "ROM hacks and dev notes by NescapePlan: a speedrunner with 15+ years in software and QA.",
+  "featured": [
+    "super-star-wars-sa-1",
+    "duck-hunt-controller",
+    "double-dragon-2-flying-jimmy"
+  ],
+  "groups": [
+    { "name": "Co-op", "hacks": [
+      "tmnt-3-ai-co-op",
+      "real-double-dragon-ai-partner",
+      "bad-dudes-twice-as-bad",
+      "cabal-enhanced",
+      "jackal-wingman",
+      "silkworm-ai-partner",
+      "tmnt-2-ai-co-op",
+      "double-dragon-2-flying-jimmy",
+      "maximum-carnage-ai-co-op"
+    ] },
+    { "name": "Fixes and remixes", "hacks": [
+      "super-star-wars-sa-1",
+      "rock-n-roll-racing-no-repeats",
+      "assyanax"
+    ] },
+    { "name": "Controller", "hacks": [
+      "duck-hunt-controller",
+      "wild-gunman-controller",
+      "hogans-alley-controller",
+      "gumshoe-controller"
+    ] },
+    { "name": "Stage select", "hacks": [
+      "super-mario-bros-2-stage-select",
+      "super-c-stage-select",
+      "batman-stage-select",
+      "tmnt-stage-select"
+    ] }
+  ],
+  "repo": "https://github.com/drmDev/RetroGameHacksNP",
+  "discord": "NescapePlan"
+}

@@ -1,0 +1,7 @@
+---
+layout: base.njk
+---
+<article class="post">
+{{ content | safe }}
+<p class="note">Posted <time datetime="{{ page.date | isoDay }}">{{ page.date | day }}</time>. <a href="/blog/">All posts</a></p>
+</article>

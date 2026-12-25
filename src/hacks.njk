@@ -1,0 +1,51 @@
+---
+layout: base.njk
+title: Hacks
+description: Every ROM hack by NescapePlan, with controls, the exact ROM you need and a patch to download.
+section: hacks
+permalink: /hacks/
+---
+<h1>Hacks</h1>
+<div class="filter" role="group" aria-label="Filter by console" hidden>
+  <button type="button" data-show="" aria-pressed="true">All {{ collections.hacks.length }}</button>
+  {%- for name, n in collections.hacks | consoles %}
+  <button type="button" data-show="{{ name }}" aria-pressed="false">{{ name }} {{ n }}</button>
+  {%- endfor %}
+</div>
+<table class="list">
+{%- for g in collections.hacks | inGroups(site.groups) %}
+<tbody class="group">
+<tr class="bar"><th scope="rowgroup">{{ g.name }}</th><th>Console</th><th>Version</th><th>Released</th></tr>
+{%- for h in g.hacks %}
+<tr data-console="{{ h.data.console }}">
+  <td><a href="{{ h.url }}">{{ h.data.title }}</a><p>{{ h.data.list_pitch or h.data.pitch }}</p></td>
+  <td>{{ h.data.console }}</td><td>{{ h.data.version }}</td><td><time datetime="{{ h.date | isoDay }}">{{ h.date | shortDay }}</time></td>
+</tr>
+{%- endfor %}
+</tbody>
+{%- endfor %}
+</table>
+<h2 class="notify" id="notify">Get notified about new releases</h2>
+<p>On <a href="{{ site.repo }}">my GitHub page</a>, click <strong>Watch</strong>, choose <strong>Custom</strong>, tick <strong>Releases</strong>, then click <strong>Apply</strong>. You can also add the <a href="{{ site.repo }}/releases.atom">releases feed</a> to any RSS reader.</p>
+<script>
+(() => {
+  const bar = document.querySelector(".filter"), items = document.querySelectorAll("tr[data-console]");
+  const show = (name) => {
+    const btn = [...bar.children].find((b) => b.dataset.show.toLowerCase() === name.toLowerCase()) ?? bar.children[0];
+    for (const b of bar.children) b.setAttribute("aria-pressed", b === btn);
+    for (const i of items) i.hidden = btn.dataset.show !== "" && i.dataset.console !== btn.dataset.show;
+    for (const g of document.querySelectorAll(".group")) g.hidden = !g.querySelector("tr[data-console]:not([hidden])");
+    return btn.dataset.show.toLowerCase();
+  };
+  bar.hidden = false;
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const name = show(b.dataset.show);
+    history.replaceState(null, "", name ? "#" + name : location.pathname);
+  });
+  const fromUrl = () => show(location.hash.slice(1));
+  addEventListener("hashchange", fromUrl);
+  fromUrl();
+})();
+</script>

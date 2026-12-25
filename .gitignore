@@ -1,0 +1,45 @@
+# Installed and built files: npm makes these again
+node_modules/
+_site/
+.cache/
+*.log
+
+# Only for this PC
+.claude/
+.vscode/
+.idea/
+.env*
+*.bak
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Unfinished posts stay on this PC
+drafts/
+
+# Never ROMs, original or patched. lib/check.js looks inside files too.
+*.nes
+*.fds
+*.sfc
+*.smc
+*.fig
+*.swc
+*.gen
+*.smd
+*.bin
+*.32x
+*.gb
+*.gbc
+*.gba
+*.sms
+*.gg
+*.pce
+*.iso
+*.cue
+*.zip
+*.7z
+*.rar
+*.State
+*.sav
+*.srm

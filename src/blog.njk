@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Blog
+description: Dev notes from NescapePlan on making and playtesting ROM hacks.
+section: blog
+permalink: /blog/
+---
+<h1>Blog</h1>
+<ol class="posts">
+{%- for p in collections.posts %}{% set pic = p.rawInput | firstImage %}
+<li{% if pic %} class="card"{% endif %}>
+  {% if pic %}<a class="pic" href="{{ p.url }}"><img src="{{ pic.src }}" alt="{{ pic.alt }}"></a>{% endif %}
+  <div>
+    <h2><a href="{{ p.url }}">{{ p.data.title }}</a></h2>
+    <p>{{ p.data.description }}</p>
+    <p class="note"><time datetime="{{ p.date | isoDay }}">{{ p.date | day }}</time></p>
+  </div>
+</li>
+{%- endfor %}
+</ol>
+<p><a href="/feed.xml">Follow with RSS</a></p>

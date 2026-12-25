@@ -1,0 +1,16 @@
+{
+  "name": "nescapeplan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve --port=8080",
+    "build": "node lib/clean.js && eleventy && node lib/check.js src _site",
+    "check": "node lib/check.js src _site",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-plugin-rss": "^2.0.4",
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

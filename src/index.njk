@@ -1,0 +1,38 @@
+---
+layout: base.njk
+title: NescapePlan
+permalink: /
+---
+{%- set hack = collections.hacks | bySlug(site.featured[0]) %}
+{%- set post = collections.posts[0] %}
+<section class="lead">
+  <p class="flag">Featured hack</p>
+  <h2><a href="{{ hack.url }}">{{ hack.data.title | replace(" - ", " ") }}</a></h2>
+  <div class="split">
+    <a class="pic" href="{{ hack.url }}"><img src="/assets/shots/{{ hack.fileSlug }}/{{ hack.data.shots[0].file }}" alt="{{ hack.data.shots[0].alt }}"></a>
+    <div>
+      <p class="pitch">{{ hack.data.pitch }}</p>
+      <p class="actions"><a class="button" href="{{ hack.url }}">Get the patch</a></p>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="bar-title"><h2>More to try</h2><a href="/hacks/">See all {{ collections.hacks.length }} hacks</a></div>
+  <div class="cards">
+  {%- for slug in site.featured %}{% if not loop.first %}{% set h = collections.hacks | bySlug(slug) %}
+    <article class="card">
+      <a class="pic" href="{{ h.url }}"><img src="/assets/shots/{{ slug }}/{{ h.data.shots[0].file }}" alt="{{ h.data.shots[0].alt }}"></a>
+      <div><h3><a href="{{ h.url }}">{{ h.data.title }}</a></h3><p>{{ h.data.pitch }}</p></div>
+    </article>
+  {%- endif %}{% endfor %}
+  </div>
+</section>
+{%- if post %}{% set pic = post.rawInput | firstImage %}
+<section class="block">
+  <div class="bar-title"><h2>New on the blog</h2></div>
+  <article class="card">
+    {% if pic %}<a class="pic" href="{{ post.url }}"><img src="{{ pic.src }}" alt="{{ pic.alt }}"></a>{% endif %}
+    <div><h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3><p>{{ post.data.description }}</p><p class="note">{{ post.date | day }}</p></div>
+  </article>
+</section>
+{%- endif %}
