@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *" # picks up readme changes that nobody published
 permissions:
   contents: read
   pages: write
@@ -17,12 +19,21 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4 # the hacks: readmes, screenshots and release tags
+        with:
+          repository: drmDev/RetroGameHacksNP
+          path: hacks-repo
+          fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
+        env:
+          HACKS_REPO: hacks-repo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
