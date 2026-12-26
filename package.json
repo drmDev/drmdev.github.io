@@ -6,6 +6,7 @@
     "start": "eleventy --serve --port=8080",
     "build": "node lib/clean.js && eleventy && node lib/check.js src _site",
     "check": "node lib/check.js src _site",
+    "test": "node --test",
     "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
