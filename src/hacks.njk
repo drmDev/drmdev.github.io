@@ -18,7 +18,7 @@ permalink: /hacks/
 <tr class="bar"><th scope="rowgroup">{{ g.name }}</th><th>Console</th><th>Version</th><th>Released</th></tr>
 {%- for h in g.hacks %}
 <tr data-console="{{ h.data.console }}">
-  <td><a href="{{ h.url }}">{{ h.data.title }}</a><p>{{ h.data.list_pitch or h.data.pitch }}</p></td>
+  <td><a href="{{ h.url }}">{{ h.data.title }}</a>{% if h.data.request %} <span class="tag">Requested</span>{% endif %}<p>{{ h.data.list_pitch or h.data.pitch }}</p></td>
   <td>{{ h.data.console }}</td><td>{{ h.data.version }}</td><td><time datetime="{{ h.data.released | isoDay }}">{{ h.data.released | shortDay }}</time></td>
 </tr>
 {%- endfor %}

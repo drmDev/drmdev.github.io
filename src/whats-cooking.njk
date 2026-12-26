@@ -1,13 +1,13 @@
 ---
 layout: base.njk
 title: What's Cooking
-description: What NescapePlan is working on now, the games people asked for, and the requests that are done.
+description: What NescapePlan is working on now, and the games people asked for. Vote for what should be next.
 section: cooking
 permalink: /whats-cooking/
 ---
 {%- set done = collections.hacks | requested %}
 <h1>What's Cooking</h1>
-<p class="intro">This is what I'm working on, plus the games people have asked me for. If there's one you want me to do, leave me a comment on RetroGameTalk (RGT) or on one of my YouTube videos. You can also message {{ site.discord }} on Discord.</p>
+<p class="intro">I'm constantly working on new hacks, and a lot of them start with someone asking for a game. If there's one you want me to do next, leave me a comment on RetroGameTalk (RGT) or on one of my YouTube videos, or message {{ site.discord }} on Discord. You can also vote for the games that are already in the queue. Everything I've finished is on the <a href="/hacks/">hacks page</a>.</p>
 {%- for r in requests.cooking %}{% set pic = r.number | cookingPic %}
 <section class="stove">
   {% if pic %}<img src="{{ pic }}" alt="">{% endif %}
@@ -34,11 +34,3 @@ permalink: /whats-cooking/
 </section>
 <script type="module" src="/assets/votes.js"></script>
 {%- endif %}
-<section class="block">
-  <div class="bar-title"><h2>You asked, it's out</h2></div>
-  <div class="done">
-  {%- for h in done %}
-    <a href="{{ h.url }}"><img src="{{ h.data.shots[0].file | shot(h.data.hack, h.fileSlug) }}" alt="" loading="lazy">{{ h.data.title | shortName }} <span>{{ h.data.console }}</span></a>
-  {%- endfor %}
-  </div>
-</section>

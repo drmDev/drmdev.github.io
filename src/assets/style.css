@@ -101,10 +101,6 @@ main > h1:has(+ .intro) { margin-bottom: 1rem; }
 .vote:hover { background: var(--yellow); }
 .vote[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--paper); }
 @media (max-width: 40rem) { .ranked li { grid-template-columns: 2.4rem 1fr auto; gap: .7rem; min-height: 4.5rem; } .rank { font-size: 2.5rem; } .queue h3 { font-size: 1.25rem; } .vote { padding: 0 .7rem; } }
-.done { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 45%), 1fr)); gap: 1.5rem 1.25rem; }
-.done a { display: block; font-weight: 800; line-height: 1.25; text-decoration: none; }
-.done img { display: block; width: 100%; aspect-ratio: 256 / 222; margin-bottom: .5rem; object-fit: cover; image-rendering: pixelated; }
-.done span { font-weight: 400; }
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.4rem; }
@@ -128,6 +124,7 @@ main > h1:has(+ .intro) { margin-bottom: 1rem; }
 .list td p { margin-top: .25rem; max-width: 44em; font-size: 1rem; line-height: 1.45; }
 .list td:nth-child(2) { font-weight: 800; }
 .list td:last-child { padding-right: 0; }
+.tag { display: inline-block; padding: .1rem .45rem; background: var(--yellow); font-size: .875rem; font-weight: 800; line-height: 1.35; vertical-align: .2em; }
 .group td:last-child { padding-right: 1rem; }
 .group .bar + tr td { border-top: 0; }
 .group .bar th:first-child { padding-left: .8rem; color: var(--yellow); font-size: 1.25rem; font-weight: 900; font-style: italic; font-stretch: 125%; letter-spacing: -.03em; }
