@@ -2,6 +2,7 @@
 hack: cabal
 game: "Cabal"
 console: NES
+request: 1
 pitch: "Quick, steady aiming and co-op with a friend or with the computer for the NES version of Cabal."
 shots:
   - file: stage4-1-ai-partner.png

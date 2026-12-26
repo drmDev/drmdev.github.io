@@ -2,6 +2,7 @@
 hack: dub-dragon3
 game: "Double Dragon III: The Sacred Stones"
 console: NES
+request: 7
 pitch: "Play Double Dragon III in co-op with a friend or with the computer."
 shots:
   - file: mission1-usa.png

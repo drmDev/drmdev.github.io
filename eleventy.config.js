@@ -2,6 +2,7 @@ import rss from "@11ty/eleventy-plugin-rss";
 import { card, siteIcon } from "./lib/card.js";
 import { loadHacks, repoPath } from "./lib/hacks-repo.js";
 import { checkPages, copyShot } from "./lib/pages.js";
+import fs from "node:fs";
 
 const OUT = "_site";
 const newestFirst = (a, b) => b.date - a.date || b.inputPath.localeCompare(a.inputPath);
@@ -51,6 +52,11 @@ export default function (config) {
     const listed = groups.map((g) => ({ name: g.name, hacks: g.hacks.map(take) }));
     return [{ name: "New", hacks: [...bySlug.values()].sort((a, b) => b.data.released.localeCompare(a.data.released)) }, ...listed].filter((g) => g.hacks.length);
   });
+  // Hacks that someone asked for, newest release first.
+  config.addFilter("requested", (items) => items.filter((h) => h.data.request).sort((a, b) => hacks[b.data.hack].time - hacks[a.data.hack].time));
+  config.addFilter("shortName", (title) => title.split(" - ")[0].replace(/ \([^)]*\)$/, "")); // the console shows next to it
+  // The picture of a game in progress, if there is one.
+  config.addFilter("cookingPic", (number) => fs.existsSync(`src/assets/cooking/${number}.png`) && `/assets/cooking/${number}.png`);
   config.addFilter("consoles", (hacks) => Object.entries(hacks.reduce((n, h) => ({ ...n, [h.data.console]: (n[h.data.console] ?? 0) + 1 }), {})).sort());
 
   config.addCollection("hacks", (api) => api.getFilteredByGlob("src/hacks/*.md").sort((a, b) => a.fileSlug.localeCompare(b.fileSlug)));

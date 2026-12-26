@@ -3,6 +3,7 @@ hack: mcarnage
 title: "Maximum Carnage - Co-op (Human or AI)"
 game: "Spider-Man and Venom: Maximum Carnage"
 console: SNES
+request: 6
 pitch: "Play Maximum Carnage in co-op with a friend or with the computer."
 shots:
   - file: stage14-boss-fight.png
