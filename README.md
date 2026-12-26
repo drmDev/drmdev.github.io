@@ -30,7 +30,7 @@ On the PC the two repositories sit side by side: `C:\Code\RetroGameHacks` and `C
 ## Add a hack
 
 1. Release the hack first.
-2. Copy a file in `src/hacks/` and rename it. The file name becomes the address: `jackal-wingman.md` is `/hacks/jackal-wingman/`.
+2. Copy a file in `src/hacks/` and rename it. The file name becomes the address: `jackal-wingman.md` is `/hacks/jackal-wingman/`. Use the name that the hack's readme links to, and keep it: people have that link in the zip they downloaded.
 3. Fill in the top part:
 
 | Line | What goes there |
@@ -38,7 +38,7 @@ On the PC the two repositories sit side by side: `C:\Code\RetroGameHacks` and `C
 | `hack` | The game's folder name in RetroGameHacks, for example `jackal` |
 | `game`, `console` | `console` makes the filter button, for example NES or SNES |
 | `shots` | Screenshots: `file` is a name in the game's `screenshots/` folder, `alt` a short description |
-| `request` | Only if someone asked for it: the number of the issue. Puts the hack under "You asked, it's out" on What's Cooking |
+| `request` | Only if someone asked for it: the number of the issue. Shows a "Requested" tag on the hacks page, and the newest one can show at the top of What's Cooking |
 | `credits` | Who made what. A CREDITS section in the readme shows below it |
 | `title`, `pitch` | Optional: other text than the readme's first line and intro. The pitch is also shown in Discord |
 | `list_pitch` | Optional: shorter text for the hacks page only, for example `Same` |

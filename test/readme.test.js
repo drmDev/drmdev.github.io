@@ -139,6 +139,13 @@ test("the intro shows only when asked for", () => {
   assert.ok(toHtml(r, { showIntro: true }).startsWith("<p>Play it with a friend.</p>\n<p>Or with the computer.</p>\n<h2>Features</h2>"));
 });
 
+test("the readme's link to its own page is left out, other links are not", () => {
+  const link = "Screenshots and updates: https://drmdev.github.io/hacks/super-game/";
+  const r = parseReadme(README.replace("CONTROLS (CONTROLLER 1)", `${link}\n\nCONTROLS (CONTROLLER 1)`));
+  assert.deepEqual(r, parseReadme(README));
+  assert.deepEqual(parseReadme("Title\n\nSee https://drmdev.github.io/hacks/x/ too.").intro, ["See https://drmdev.github.io/hacks/x/ too."]);
+});
+
 test("a feature's label is bold, up to the first colon", () => {
   const html = toHtml(parseReadme(README));
   assert.ok(html.includes("<li><strong>Partner:</strong> He helps you: always.</li>"));
