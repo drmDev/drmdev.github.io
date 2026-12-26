@@ -22,7 +22,8 @@
     { "name": "Fixes and remixes", "hacks": [
       "super-star-wars-sa-1",
       "rock-n-roll-racing-no-repeats",
-      "assyanax"
+      "assyanax",
+      "bad-dudes-button-swap"
     ] },
     { "name": "Controller", "hacks": [
       "duck-hunt-controller",

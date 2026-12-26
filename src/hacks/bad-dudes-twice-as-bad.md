@@ -3,7 +3,7 @@ title: "Bad Dudes - Twice as Bad"
 game: "Bad Dudes"
 console: NES
 date: 2026-12-25
-release: bad-dudes-v2.0
+release: bad-dudes-v2.1
 patch: "Bad Dudes - Twice as Bad.bps"
 pitch: "Two Bad Dudes are better than one! The NES version of Bad Dudes finally gets simultaneous two-player co-op."
 shots:
@@ -18,8 +18,9 @@ rom:
   crc32: "ADA49341"
   md5: "1C1E436FCD3D53408764A83D4B08F98C"
   sha1: "26E184E350F50BFA06038379A84F3B685B7509B8"
-  patched: ["BC98C4C2"]
+  patched: ["BC98C4C2", "F1A28375"]
   headerless: "161D717B"
+patch_note: "If you want A to jump and B to attack, apply \"optional/Bad Dudes - Twice as Bad (Button Swap).bps\" to your original ROM instead (not both)."
 tested: "Tested in BizHawk (NesHawk core)."
 credits: "Hack by NescapePlan."
 ---
@@ -38,6 +39,8 @@ The computer-controlled partner is much better at staying alive: he keeps up wit
 The intro can be skipped with Start or sped up with A.
 
 In co-op, no more than three regular enemies come at you at once.
+
+Twice as Bad uses the original buttons: B jumps and A attacks. If you would rather have them swapped, a separate optional patch is included.
 
 ## Controls
 
