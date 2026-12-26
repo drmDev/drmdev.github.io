@@ -7,7 +7,7 @@ permalink: /whats-cooking/
 ---
 {%- set done = collections.hacks | requested %}
 <h1>What's Cooking</h1>
-<p class="intro">This is what I'm working on, plus the games people have asked me for. If there's one you want me to do, leave a comment on one of my YouTube videos or message {{ site.discord }} on Discord.</p>
+<p class="intro">This is what I'm working on, plus the games people have asked me for. If there's one you want me to do, leave me a comment on RetroGameTalk (RGT) or on one of my YouTube videos. You can also message {{ site.discord }} on Discord.</p>
 {%- for r in requests.cooking %}{% set pic = r.number | cookingPic %}
 <section class="stove">
   {% if pic %}<img src="{{ pic }}" alt="">{% endif %}
