@@ -9,6 +9,5 @@ shots:
   - file: two-ducks-hit.png
     alt: "The crosshair on a duck that was just hit, with a second duck below"
 credits: "Hack by NescapePlan."
-patch_note: "In your emulator, put a standard controller in port 1. You don't need a Zapper in port 2."
 show_intro: true
 ---

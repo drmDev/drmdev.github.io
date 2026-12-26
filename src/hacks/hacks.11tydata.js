@@ -1,4 +1,4 @@
-import { toHtml } from "../../lib/readme.js";
+import { creditsHtml, toHtml } from "../../lib/readme.js";
 
 // Optional chaining, because Eleventy also calls these functions before there is any data.
 const repo = (d) => d.hacksRepo?.[d.hack];
@@ -18,7 +18,9 @@ export default {
     released: (d) => repo(d)?.released,
     patch: (d) => repo(d)?.patch,
     rom: (d) => ({ ...repo(d)?.rom, patched: repo(d)?.patched }),
+    patch_notes: (d) => repo(d)?.patchNotes ?? [],
     tested: (d) => d.tested || repo(d)?.tested,
     body: (d) => repo(d)?.sections ? toHtml(repo(d), { showIntro: d.show_intro }) : "",
+    credits_body: (d) => repo(d)?.sections ? creditsHtml(repo(d)) : "",
   },
 };

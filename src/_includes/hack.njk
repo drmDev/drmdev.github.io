@@ -52,10 +52,12 @@ layout: base.njk
   <li>Open <a href="https://www.marcrobledo.com/RomPatcher.js/">ROM Patcher JS</a>, which runs in your browser{% if ".bps" in patch %}, or <a href="https://github.com/Alcaro/Flips">Floating IPS</a>. Lunar IPS can't read this patch{% else %}, <a href="https://github.com/Alcaro/Flips">Floating IPS</a> or Lunar IPS{% endif %}.</li>
   <li>Apply <strong>{{ patch or todo("patch file name") }}</strong> to the copy and play the result.</li>
 </ol>
-{% if patch_note %}<p>{{ patch_note }}</p>{% endif %}
+{% for note in patch_notes %}<p>{{ note }}</p>
+{% endfor %}{% if patch_note %}<p>{{ patch_note }}</p>{% endif %}
 <p>{{ tested or todo("which emulators this was tested in") }}</p>
 <h2>Credits</h2>
-<p>{{ credits or todo("credits") }}</p>
+{% if credits or not credits_body %}<p>{{ credits or todo("credits") }}</p>{% endif %}
+{{ credits_body | safe }}
 <h2>Found a bug?</h2>
 <p><a href="{{ bug }}">Report it on GitHub</a> or message {{ site.discord }} on Discord.</p>
 </div>

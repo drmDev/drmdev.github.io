@@ -8,6 +8,6 @@ shots:
     alt: "Billy and the computer-controlled Jimmy in the mission 3 forest"
   - file: title-mission-select.png
     alt: "Title screen set to 2 PLAYERS and mission III"
-credits: "AI partner by NescapePlan. All credit for Real Double Dragon (2-player co-op and its other changes) goes to Corpse Grinder."
+credits: "AI partner by NescapePlan. Real Double Dragon by Corpse Grinder."
 show_intro: true
 ---

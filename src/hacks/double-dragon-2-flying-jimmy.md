@@ -15,5 +15,4 @@ shots:
   - file: mission-select.png
     alt: "Mode menu set to 2P PLAY A, mission 4, Warrior"
 credits: "Hack by NescapePlan."
-patch_note: "If you only want the easier special moves, apply \"optional/Double Dragon II - Easy Specials.ips\" instead (not both)."
 ---

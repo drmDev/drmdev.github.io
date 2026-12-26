@@ -10,6 +10,5 @@ shots:
   - file: stage3-balloon.png
     alt: "Mr. Stevenson and a balloon above the sea in stage 3"
 credits: "Hack by NescapePlan."
-patch_note: "In your emulator, put a standard controller in port 1. You don't need a Zapper in port 2."
 show_intro: true
 ---

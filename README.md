@@ -38,11 +38,11 @@ On the PC the two repositories sit side by side: `C:\Code\RetroGameHacks` and `C
 | `hack` | The game's folder name in RetroGameHacks, for example `jackal` |
 | `game`, `console` | `console` makes the filter button, for example NES or SNES |
 | `shots` | Screenshots: `file` is a name in the game's `screenshots/` folder, `alt` a short description |
-| `credits` | Who made what |
+| `credits` | Who made what. A CREDITS section in the readme shows below it |
 | `title`, `pitch` | Optional: other text than the readme's first line and intro. The pitch is also shown in Discord |
 | `list_pitch` | Optional: shorter text for the hacks page only, for example `Same` |
 | `show_intro: true` | Optional: also shows the readme's intro above Features. For pages with their own `pitch` |
-| `patch_note` | Optional: anything extra about patching |
+| `patch_note` | Optional: anything extra about patching that the readme does not say. What its HOW TO PATCH says beyond the usual steps shows by itself |
 | `tested` | Only if the readme has no "Tested in" line |
 | `video` | Optional: a YouTube video. `youtube` is the code after `watch?v=` and `title` says what it is. Save its picture (16:9) as `src/assets/shots/<page file name>/video.jpg` in this repository |
 | `clip` | Optional: an .mp4 in the game's `screenshots/` folder, under 5 MB |

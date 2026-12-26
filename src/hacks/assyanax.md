@@ -11,6 +11,3 @@ shots:
 tested: "Tested in BizHawk (NesHawk core)."
 credits: "Hack by NescapePlan."
 ---
-## Controls
-
-The same as the original game.

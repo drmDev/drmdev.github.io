@@ -12,6 +12,5 @@ shots:
   - file: title-stage-select.png
     alt: "Title screen set to stage 2"
 credits: "Hack by NescapePlan."
-patch_note: "The patched ROM is 2 MiB and needs an emulator or flash cart with SA-1 support."
 show_intro: true
 ---

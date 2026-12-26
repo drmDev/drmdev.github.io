@@ -9,5 +9,4 @@ shots:
   - file: title-stage-select.png
     alt: "Title screen set to stage 4-1"
 credits: "Hack by NescapePlan."
-patch_note: "This one patch includes everything."
 ---

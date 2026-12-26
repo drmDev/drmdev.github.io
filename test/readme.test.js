@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseReadme, toHtml } from "../lib/readme.js";
+import { creditsHtml, parseReadme, toHtml } from "../lib/readme.js";
 
 const README = `Super Game - Co-op
 
@@ -71,6 +71,24 @@ test("parses title, intro, rom and patched", () => {
   assert.equal(r.tested, "Tested in BizHawk (NesHawk core).");
 });
 
+test("checksums are capitals, whatever the readme has", () => {
+  const lower = README.replace(/^- (.*CRC32|MD5|SHA-1): .*$/gm, (line, key) => `- ${key}: ${line.slice(key.length + 4).toLowerCase()}`);
+  assert.match(lower, /ada49341/);
+  assert.deepEqual(parseReadme(lower).rom, parseReadme(README).rom);
+  assert.deepEqual(parseReadme(lower).patched, ["BC98C4C2", "F1A28375"]);
+});
+
+test("patch notes: what HOW TO PATCH says beyond the usual steps", () => {
+  const notes = (body) => parseReadme(`Title\n\nIntro.\n\nHOW TO PATCH\n${body}\n- Patched CRC32: 11111111\n\nTested in BizHawk.`).patchNotes;
+  assert.deepEqual(notes("Apply Dr. Game - X.ips to a copy of your original ROM using Floating IPS, Lunar IPS, or ROM Patcher JS."), []);
+  assert.deepEqual(notes("Apply X.bps to a copy of your original ROM using Floating IPS (Lunar IPS cannot read .bps files). If you only want Y, apply optional/Y.ips instead (not both)."),
+    ["If you only want Y, apply optional/Y.ips instead (not both)."]);
+  assert.deepEqual(notes("Patch file: X.ips\n\nUse any IPS patcher, for example:\n- Lunar IPS\n\nPatch a copy of your ROM, not the original. It needs SA-1.\n\nPut a controller in port 1. No Zapper."),
+    ["It needs SA-1.", "Put a controller in port 1. No Zapper."]);
+  assert.deepEqual(notes("Apply X.ips to a copy of your ROM using:\n- Lunar IPS\n\nSave the patched ROM as X.nes and enjoy."), []);
+  assert.deepEqual(parseReadme("Title\n\nIntro.").patchNotes, []);
+});
+
 test("CRLF gives the same result as LF", () => {
   assert.deepEqual(parseReadme(README.replaceAll("\n", "\r\n")), parseReadme(README));
 });
@@ -136,6 +154,19 @@ test("a colon in a note is not a label", () => {
   const html = page("CO-OP NOTES\n- He blinks when he can't be hurt: after joining you.");
   assert.ok(html.includes("<li>He blinks when he can't be hurt: after joining you.</li>"));
   assert.doesNotMatch(html, /<strong>/);
+});
+
+test("names and abbreviations keep their capitals in headings", () => {
+  const html = page("CPU PARTNER\nx\n\nOPTIONAL PATCH: NES CONTROLS\nx\n\nNESCAPEPLAN CO-OP FEATURES\nx\n\nAIMING IN PART II\nx\n\nSA-1 ROMANCE\nx");
+  assert.deepEqual([...html.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]),
+    ["CPU partner", "Optional patch: NES controls", "NescapePlan co-op features", "Aiming in part II", "SA-1 romance"]);
+});
+
+test("the readme's credits go under the page's own heading", () => {
+  const r = parseReadme("Title\n\nIntro.\n\nCREDITS\nHack by X & Y.");
+  assert.equal(toHtml(r), "");
+  assert.equal(creditsHtml(r), "<p>Hack by X &amp; Y.</p>");
+  assert.equal(creditsHtml(parseReadme("Title\n\nIntro.")), "");
 });
 
 test("special characters are escaped", () => {

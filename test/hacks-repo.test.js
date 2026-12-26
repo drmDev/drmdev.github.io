@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import { loadHacks, repoPath } from "../lib/hacks-repo.js";
 
 /** A small git repository in a temporary folder, removed after the test. */
@@ -130,6 +131,24 @@ test("a readme without the patched ROM's checksum stops the build", (t) => {
   repo.commit();
   repo.tag("jackal-v1.0");
   assert.throws(() => loadHacks(repo.dir), /readme\.txt has no "- Patched CRC32: \.\.\." line in HOW TO PATCH, so/);
+});
+
+test("different patch contents in a clone without history: says to fetch it", (t) => {
+  const repo = tempRepo(t), clone = fs.mkdtempSync(path.join(os.tmpdir(), "hacks-clone-"));
+  t.after(() => fs.rmSync(clone, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+  repo.write({ [`${JACKAL}/readme.txt`]: OLD_LAYOUT, [`${JACKAL}/Jackal.ips`]: "PATCH1" });
+  repo.commit();
+  repo.tag("jackal-v1.0");
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Fixed.") });
+  repo.commit();
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Not out yet."), [`${JACKAL}/Jackal.ips`]: "PATCH2" });
+  repo.commit();
+  const git = (...args) => execFileSync("git", ["-C", clone, ...args], { stdio: "pipe" });
+  execFileSync("git", ["clone", "-q", "--depth", "1", pathToFileURL(repo.dir).href, clone], { stdio: "pipe" });
+  git("fetch", "-q", "--tags", "--depth", "1");
+  assert.throws(() => loadHacks(clone), /git fetch --unshallow --tags/);
+  git("fetch", "-q", "--unshallow", "--tags");
+  assert.deepEqual(loadHacks(clone).jackal.intro, ["Fixed."]);
 });
 
 test("finds the tag's readme at the old path", (t) => {

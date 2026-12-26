@@ -50,7 +50,7 @@ const hacksRepo = { jackal: {
 test("page data comes from the readme", () => {
   assert.deepEqual(compute({ hacksRepo, hack: "jackal" }), {
     title: "Jackal - Wingman", pitch: "One. Two.", description: undefined, release: "jackal-v1.2", version: "v1.2", released: "2026-12-21", patch: "Jackal.ips",
-    rom: { crc32: "E9F806A9", note: "", patched: ["11111111"] }, tested: "Tested in BizHawk.", body: "<h2>Features</h2>\n<p>All.</p>",
+    rom: { crc32: "E9F806A9", note: "", patched: ["11111111"] }, patch_notes: [], credits_body: "", tested: "Tested in BizHawk.", body: "<h2>Features</h2>\n<p>All.</p>",
   });
 });
 
