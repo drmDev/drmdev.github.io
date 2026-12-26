@@ -41,7 +41,7 @@ nav a { padding: .7rem 1.2rem .8rem; background: var(--ink); color: var(--yellow
 nav a:hover { background: var(--red); color: var(--paper); }
 nav a[aria-current] { background: var(--paper); color: var(--red); border-bottom-color: var(--paper); }
 @media (max-width: 67.99rem) { nav { width: 100%; } } /* no room beside the name: the tabs go below it */
-@media (max-width: 40rem) { nav { gap: .2rem; } nav a { flex: 1 1 auto; padding-inline: 0; border-inline-width: 3px; font-size: clamp(.75rem, 3.4vw, 1rem); white-space: nowrap; } }
+@media (max-width: 40rem) { nav a { flex: 1; padding-inline: 0; font-size: 1rem; } }
 
 main { flex: 1; padding: 2rem var(--edge) 4rem; }
 main > h1 { margin-bottom: 1.5rem; }
@@ -75,26 +75,6 @@ h2 a:hover, .card h3 a:hover { background: none; color: var(--red); }
 @media (min-width: 34rem) { .card { grid-template-columns: 16rem 1fr; } }
 @media (min-width: 56rem) { .split { grid-template-columns: 1fr 1fr; } .split.wide { grid-template-columns: 3fr 2fr; } }
 @media (min-width: 68rem) { .cards { grid-template-columns: 1fr 1fr; } }
-
-/* What's Cooking, and the line about it on the home page */
-.now { display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin-top: 2.5rem; padding: .7rem 1rem; background: var(--yellow); font-size: 1.1875rem; font-weight: 600; }
-.now strong { font-weight: 900; }
-.now .more { margin-left: auto; }
-.now a:hover, .stove a:hover { background: none; color: var(--red); }
-.intro { max-width: 40rem; margin: 0 0 2rem; font-size: 1.1875rem; }
-main > h1:has(+ .intro) { margin-bottom: 1rem; }
-.stove { display: grid; gap: 1.5rem 2.5rem; align-items: center; padding: 1.5rem; background: var(--yellow); }
-.stove + .stove { margin-top: 1rem; }
-.stove img { display: block; width: 100%; image-rendering: pixelated; border: 4px solid var(--ink); }
-.stove h2 { margin: .8rem 0; font-size: clamp(2.1rem, 5vw, 3.75rem); }
-@media (min-width: 50rem) { .stove:has(img) { grid-template-columns: 25rem 1fr; } }
-.queue { padding: 0; list-style: none; }
-.queue li { padding: .8rem 0; border-bottom: 1px solid var(--ink); }
-.queue h3 { font-size: 1.5rem; line-height: 1.15; }
-.done { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 45%), 1fr)); gap: 1.5rem 1.25rem; }
-.done a { display: block; font-weight: 800; line-height: 1.25; text-decoration: none; }
-.done img { display: block; width: 100%; aspect-ratio: 256 / 222; margin-bottom: .5rem; object-fit: cover; image-rendering: pixelated; }
-.done span { font-weight: 400; }
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.4rem; }

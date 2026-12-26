@@ -33,7 +33,6 @@
 <nav aria-label="Main">
   <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
   <a href="/hacks/"{% if section == "hacks" %} aria-current="{{ 'page' if page.url == '/hacks/' else 'true' }}"{% endif %}>Hacks</a>
-  <a href="/whats-cooking/"{% if section == "cooking" %} aria-current="page"{% endif %}>What's Cooking</a>
   <a href="/blog/"{% if section == "blog" %} aria-current="{{ 'page' if page.url == '/blog/' else 'true' }}"{% endif %}>Blog</a>
   <a href="/about/"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
 </nav>

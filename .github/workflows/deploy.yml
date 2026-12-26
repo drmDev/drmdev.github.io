@@ -33,7 +33,6 @@ jobs:
       - run: npm run build
         env:
           HACKS_REPO: hacks-repo
-          GITHUB_TOKEN: ${{ github.token }} # to read the game requests
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

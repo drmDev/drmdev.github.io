@@ -2,7 +2,6 @@
 hack: silkworm
 game: "Silkworm"
 console: NES
-request: 1
 shots:
   - file: stage4-ai-partner.png
     alt: "The helicopter and the jeep in stage 4"
