@@ -124,6 +124,14 @@ test("a readme without the ROM's CRC32 or WHAT'S CHANGED stops the build", (t) =
   assert.throws(() => loadHacks(repo.dir), /WHAT'S CHANGED/);
 });
 
+test("a readme without the patched ROM's checksum stops the build", (t) => {
+  const repo = tempRepo(t);
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("New.").replace(/^- Patched.*\n/m, ""), [`${JACKAL}/Jackal.ips`]: "PATCH1" });
+  repo.commit();
+  repo.tag("jackal-v1.0");
+  assert.throws(() => loadHacks(repo.dir), /readme\.txt has no "- Patched CRC32: \.\.\." line in HOW TO PATCH, so/);
+});
+
 test("finds the tag's readme at the old path", (t) => {
   const repo = tempRepo(t);
   repo.write({ "jackal/dist/readme.txt": readme("Released."), "jackal/dist/Jackal.bps": "PATCH1" });

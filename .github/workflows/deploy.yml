@@ -3,8 +3,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "17 9 * * *" # picks up readme changes that nobody published
+  workflow_call: # nightly.yml
 permissions:
   contents: read
   pages: write

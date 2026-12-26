@@ -1,0 +1,13 @@
+# Picks up readme changes that nobody published. Not in deploy.yml: GitHub disables a workflow with a schedule
+# after 60 days without activity in the repository, and deploy.yml has to keep working.
+name: Nightly
+on:
+  schedule:
+    - cron: "17 9 * * *"
+permissions: # what deploy.yml needs: a called workflow can't get more than its caller has
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    uses: ./.github/workflows/deploy.yml

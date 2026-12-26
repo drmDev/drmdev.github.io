@@ -63,4 +63,4 @@ Anything missing shows as a red TODO on the page. You can also write `TODO: some
 
 ## Check and publish
 
-`npm run build` makes the site in `_site/`, checks it for ROMs, ROM links and broken links, and lists the open TODOs. The same check runs before each commit. Pushing to `main` on GitHub publishes the site. It is also rebuilt every night, which picks up readme changes and new releases. If a build fails, the old site stays up.
+`npm run build` makes the site in `_site/`, checks it for ROMs, ROM links and broken links, and lists the open TODOs. The same check runs before each commit. Pushing to `main` on GitHub publishes the site. It is also rebuilt every night, which picks up readme changes and new releases. GitHub turns the nightly rebuild off after 60 days without activity in this repository; to turn it on again, open Nightly under Actions on GitHub and choose Enable workflow. Publishing itself keeps working. If a build fails, the old site stays up.
