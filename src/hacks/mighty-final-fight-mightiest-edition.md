@@ -2,6 +2,7 @@
 hack: mighty-final-fight
 game: "Mighty Final Fight"
 console: NES
+request: 7
 pitch: "Play Mighty Final Fight in co-op with a friend or with the computer, start from any stage, and look up every move on the pause screen."
 shots:
   - file: stage5-ship.png

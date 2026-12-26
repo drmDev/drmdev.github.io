@@ -38,6 +38,7 @@ On the PC the two repositories sit side by side: `C:\Code\RetroGameHacks` and `C
 | `hack` | The game's folder name in RetroGameHacks, for example `jackal` |
 | `game`, `console` | `console` makes the filter button, for example NES or SNES |
 | `shots` | Screenshots: `file` is a name in the game's `screenshots/` folder, `alt` a short description |
+| `request` | Only if someone asked for it: the number of the issue. Puts the hack under "You asked, it's out" on What's Cooking |
 | `credits` | Who made what. A CREDITS section in the readme shows below it |
 | `title`, `pitch` | Optional: other text than the readme's first line and intro. The pitch is also shown in Discord |
 | `list_pitch` | Optional: shorter text for the hacks page only, for example `Same` |
@@ -52,6 +53,16 @@ On the PC the two repositories sit side by side: `C:\Code\RetroGameHacks` and `C
 Text below the top part is optional and comes after the readme's text. Use it for `## Controls` when the readme has no CONTROLS section.
 
 Anything missing shows as a red TODO on the page. You can also write `TODO: something` in any text.
+
+## Game requests and What's Cooking
+
+Requests are issues in [RetroGameHacksNP](https://github.com/drmDev/RetroGameHacksNP/issues), one for each game, with a title like `Batman Returns (SNES): AI co-op`. The build stops at a labeled issue with another kind of title. The label decides where the game shows:
+
+- `queued`: in the queue.
+- `cooking`: at the top, as what I'm working on now. For a picture, save it as `src/assets/cooking/<issue number>.png`. With no such issue, the newest requested hack shows there instead.
+- Neither: not on the site.
+
+When the hack is out, close the issue and put `request: <issue number>` in the hack's page file. Changes to issues show on the site after the nightly rebuild or the next push.
 
 ## Change other things
 
