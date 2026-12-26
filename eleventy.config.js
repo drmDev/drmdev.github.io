@@ -1,5 +1,7 @@
 import rss from "@11ty/eleventy-plugin-rss";
 import { card, siteIcon } from "./lib/card.js";
+import { loadHacks, repoPath } from "./lib/hacks-repo.js";
+import { checkPages, copyShot } from "./lib/pages.js";
 
 const OUT = "_site";
 const newestFirst = (a, b) => b.date - a.date || b.inputPath.localeCompare(a.inputPath);
@@ -8,6 +10,15 @@ export default function (config) {
   config.addPlugin(rss);
   config.addPassthroughCopy({ "src/assets": "assets" });
   config.addWatchTarget("./lib/");
+  config.addWatchTarget(`${repoPath().replaceAll("\\", "/")}/games/*/*/dist/readme.txt`);
+
+  let hacks; // read again before each build
+  config.on("eleventy.before", () => {
+    hacks = loadHacks(repoPath());
+    const noPage = checkPages("src/hacks", hacks, repoPath());
+    if (noPage.length) console.log(`No page yet: ${noPage.join(", ")}`);
+  });
+  config.addFilter("shot", (file, game, slug) => copyShot(OUT, hacks, file, game, slug));
 
   config.addShortcode("card", (title, kicker) => card(OUT, title, kicker));
 
@@ -23,10 +34,6 @@ export default function (config) {
     return m && { alt: m[1], src: m[2] };
   });
   config.addFilter("withoutTitle", (html) => html.replace(/<h1[^>]*>.*?<\/h1>/s, ""));
-  // Under "Controls", each "- **Button:** what it does" becomes a row of the button table.
-  config.addFilter("keys", (html) => html.replace(/(<h2>Controls<\/h2>)([\s\S]*?)(?=<h2>|$)/, (_, h, body) =>
-    h + body.replace(/<ul>([\s\S]*?)<\/ul>/g, (list, items) => /<li><strong>/.test(items)
-      ? `<dl class="keys">${items.replace(/<li>\s*<strong>(.*?):?<\/strong>:?\s*([\s\S]*?)<\/li>/g, "<div><dt>$1</dt><dd>$2</dd></div>")}</dl>` : list)));
   config.addFilter("bySlug", (items, slug) => {
     const hit = items.find((i) => i.fileSlug === slug);
     if (!hit) throw new Error(`site.json: no hack called "${slug}"`);
@@ -42,11 +49,11 @@ export default function (config) {
       return hit;
     };
     const listed = groups.map((g) => ({ name: g.name, hacks: g.hacks.map(take) }));
-    return [{ name: "New", hacks: [...bySlug.values()] }, ...listed].filter((g) => g.hacks.length);
+    return [{ name: "New", hacks: [...bySlug.values()].sort((a, b) => b.data.released.localeCompare(a.data.released)) }, ...listed].filter((g) => g.hacks.length);
   });
   config.addFilter("consoles", (hacks) => Object.entries(hacks.reduce((n, h) => ({ ...n, [h.data.console]: (n[h.data.console] ?? 0) + 1 }), {})).sort());
 
-  config.addCollection("hacks", (api) => api.getFilteredByGlob("src/hacks/*.md").sort(newestFirst));
+  config.addCollection("hacks", (api) => api.getFilteredByGlob("src/hacks/*.md").sort((a, b) => a.fileSlug.localeCompare(b.fileSlug)));
   config.addCollection("posts", (api) => api.getFilteredByGlob("src/blog/*.md").sort(newestFirst));
 
   // "TODO: ..." anywhere in a page's text is shown as a visible note.

@@ -11,20 +11,21 @@ layout: base.njk
   <p class="actions">
     {% if release %}<a class="button" href="{{ zip }}">Download {{ version }}</a>{% else %}<span>TODO: download link</span>{% endif %}
     <a href="{{ bug }}">Report a bug</a>
-    <span>For {{ console or todo("console") }}, released <time datetime="{{ page.date | isoDay }}">{{ page.date | day }}</time></span>
+    <span>For {{ console or todo("console") }}, released <time datetime="{{ released | isoDay }}">{{ released | day }}</time></span>
   </p>
 </header>
 <div class="shots">
-{% if clip %}<video src="/assets/shots/{{ page.fileSlug }}/{{ clip }}" controls muted loop playsinline preload="metadata"></video>{% endif %}
+{% if clip %}<video src="{{ clip | shot(hack, page.fileSlug) }}" controls muted loop playsinline preload="metadata"></video>{% endif %}
 {%- for s in shots %}
-<img src="/assets/shots/{{ page.fileSlug }}/{{ s.file }}" alt="{{ s.alt }}" width="512" height="{{ 480 if console == 'NES' else 478 }}"{% if loop.index > 1 %} loading="lazy"{% endif %}>
+<img src="{{ s.file | shot(hack, page.fileSlug) }}" alt="{{ s.alt }}" width="512" height="{{ 480 if console == 'NES' else 478 }}"{% if loop.index > 1 %} loading="lazy"{% endif %}>
 {%- endfor %}
 {% if not shots and not clip %}<p>TODO: screenshot or clip</p>{% endif %}
 </div>
 <div class="text">
-{{ content | keys | safe }}
-{% if "<h2>Features" not in content %}<h2>Features</h2><p>TODO: features</p>{% endif %}
-{% if "<h2>Controls" not in content %}<h2>Controls</h2><p>TODO: controls</p>{% endif %}
+{{ body | safe }}
+{{ content | safe }}
+{% if "<h2>Features" not in body + content %}<h2>Features</h2><p>TODO: features</p>{% endif %}
+{% if "<h2>Controls" not in body + content %}<h2>Controls</h2><p>TODO: controls</p>{% endif %}
 <h2 id="rom">The ROM you need</h2>
 <p><strong>{{ rom.game or todo("exact ROM version") }}</strong></p>
 <table class="rom">

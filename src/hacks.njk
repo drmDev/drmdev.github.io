@@ -19,7 +19,7 @@ permalink: /hacks/
 {%- for h in g.hacks %}
 <tr data-console="{{ h.data.console }}">
   <td><a href="{{ h.url }}">{{ h.data.title }}</a><p>{{ h.data.list_pitch or h.data.pitch }}</p></td>
-  <td>{{ h.data.console }}</td><td>{{ h.data.version }}</td><td><time datetime="{{ h.date | isoDay }}">{{ h.date | shortDay }}</time></td>
+  <td>{{ h.data.console }}</td><td>{{ h.data.version }}</td><td><time datetime="{{ h.data.released | isoDay }}">{{ h.data.released | shortDay }}</time></td>
 </tr>
 {%- endfor %}
 </tbody>

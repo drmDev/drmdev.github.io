@@ -9,7 +9,7 @@ permalink: /
   <p class="flag">Featured hack</p>
   <h2><a href="{{ hack.url }}">{{ hack.data.title | replace(" - ", " ") }}</a></h2>
   <div class="split">
-    <a class="pic" href="{{ hack.url }}"><img src="/assets/shots/{{ hack.fileSlug }}/{{ hack.data.shots[0].file }}" alt="{{ hack.data.shots[0].alt }}"></a>
+    <a class="pic" href="{{ hack.url }}"><img src="{{ hack.data.shots[0].file | shot(hack.data.hack, hack.fileSlug) }}" alt="{{ hack.data.shots[0].alt }}"></a>
     <div>
       <p class="pitch">{{ hack.data.pitch }}</p>
       <p class="actions"><a class="button" href="{{ hack.url }}">Get the patch</a></p>
@@ -21,7 +21,7 @@ permalink: /
   <div class="cards">
   {%- for slug in site.featured %}{% if not loop.first %}{% set h = collections.hacks | bySlug(slug) %}
     <article class="card">
-      <a class="pic" href="{{ h.url }}"><img src="/assets/shots/{{ slug }}/{{ h.data.shots[0].file }}" alt="{{ h.data.shots[0].alt }}"></a>
+      <a class="pic" href="{{ h.url }}"><img src="{{ h.data.shots[0].file | shot(h.data.hack, slug) }}" alt="{{ h.data.shots[0].alt }}"></a>
       <div><h3><a href="{{ h.url }}">{{ h.data.title }}</a></h3><p>{{ h.data.pitch }}</p></div>
     </article>
   {%- endif %}{% endfor %}
