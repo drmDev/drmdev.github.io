@@ -16,7 +16,7 @@ export default function (config) {
   config.addFilter("isoDay", (d) => new Date(d).toISOString().slice(0, 10));
   // "Game - Hack name" goes on two lines in headlines.
   config.addFilter("twoLines", (title) => title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(" - ", "<br>")
-    .replace(/\([^)]*\)/, '<span class="whole">$&</span>')); // never breaks inside "(AI Co-op)"
+    .replace(/\([^)]*\)/g, '<span class="whole">$&</span>')); // never breaks inside "(Human or AI)"
   // A post's first picture, for the home page.
   config.addFilter("firstImage", (md) => {
     const m = md.match(/!\[([^\]]*)\]\(([^)\s]+)\)/);

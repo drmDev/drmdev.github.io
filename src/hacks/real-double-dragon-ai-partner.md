@@ -5,7 +5,7 @@ console: NES
 date: 2026-12-22
 release: double-dragon-v1.1
 patch: "Real Double Dragon - AI Partner.ips"
-pitch: "Corpse Grinder’s Real Double Dragon co-op hack, now with a computer-controlled partner."
+pitch: "Corpse Grinder’s Real Double Dragon co-op hack: play with a friend or, new here, with the computer."
 shots:
   - file: mission3-cpu-partner.png
     alt: "Billy and the computer-controlled Jimmy in the mission 3 forest"
@@ -23,7 +23,7 @@ rom:
 tested: "Tested in BizHawk (NesHawk core)."
 credits: "AI partner by NescapePlan. All credit for Real Double Dragon (2-player co-op and its other changes) goes to Corpse Grinder."
 ---
-Corpse Grinder’s Real Double Dragon co-op hack with a computer-controlled partner: in 2 PLAYERS mode, the computer controls Jimmy, so you can play co-op alone. Pick up controller 2 and press Start to take over Jimmy, and press Start again to hand him back to the computer. This patch goes on the original Double Dragon (USA) and already includes Real Double Dragon v1.0, so there is nothing else to apply.
+Corpse Grinder’s Real Double Dragon co-op hack with a computer-controlled partner: in 2 PLAYERS mode, the computer controls Jimmy, so you can play co-op alone. You can also play with a friend: press Start on controller 2 to take over Jimmy, and press Start again to hand him back to the computer. This patch goes on the original Double Dragon (USA) and already includes Real Double Dragon v1.0, so there is nothing else to apply.
 
 ## Features
 

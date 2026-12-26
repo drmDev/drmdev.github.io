@@ -1,11 +1,11 @@
 ---
-title: "TMNT III - Turtle Power Edition (AI Co-op)"
+title: "TMNT III - Turtle Power Edition - Co-op (Human or AI)"
 game: "Teenage Mutant Ninja Turtles III: The Manhattan Project"
 console: NES
 date: 2026-12-24
 release: tmnt3-nes-v1.0
 patch: "Teenage Mutant Ninja Turtles III - AI Co-op.bps"
-pitch: "Play the game in co-op with a computer partner and almost no slowdown."
+pitch: "Play the game in co-op with a friend or with the computer, with almost no slowdown."
 shots:
   - file: stage2-surfing.png
     alt: "Two turtles surfing in stage 2"
@@ -29,7 +29,7 @@ credits: "Hack by NescapePlan."
 ---
 ## Features
 
-- **AI partner:** In a 2 TURTLES game the computer controls the second turtle. It follows you, throws enemies, jumps at fliers and over barrels and lasers, and saves its special attack for bosses, armored soldiers and the last bit of its health. No second controller is needed, and you choose its turtle after your own. You can't hurt each other. If you run out of lives, you take one of the computer's. If the computer runs out, call it back with Select or it returns at the next stage.
+- **Human or AI partner:** In a 2 TURTLES game the computer controls the second turtle at first. You don't need a second controller, but a friend can take over at any time: press Start on controller 2. The computer follows you, throws enemies, jumps at fliers and over barrels and lasers, and saves its special attack for bosses, armored soldiers and the last bit of its health. You choose your partner's turtle after your own. You can't hurt each other. If you run out of lives, you take one of the computer's. If the computer runs out, call it back with Select or it returns at the next stage.
 - **Stage select:** Start a new game at any stage from 1 to 8, also in a 1 TURTLE game.
 - **Almost no slowdown:** The game's own code was made faster throughout. Busy scenes that drop to half speed in the original, such as the surfing stage and the laser corridor, now run at full speed almost all the time. This also helps in a 1 TURTLE game.
 
@@ -44,4 +44,4 @@ The rest of the game is unchanged.
 
 ### Controller 2
 
-- **Start during play:** Switch the partner between computer and human
+- **Start during play:** Switch player 2 between human and computer
