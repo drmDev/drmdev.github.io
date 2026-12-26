@@ -86,6 +86,11 @@ test("patch notes: what HOW TO PATCH says beyond the usual steps", () => {
   assert.deepEqual(notes("Patch file: X.ips\n\nUse any IPS patcher, for example:\n- Lunar IPS\n\nPatch a copy of your ROM, not the original. It needs SA-1.\n\nPut a controller in port 1. No Zapper."),
     ["It needs SA-1.", "Put a controller in port 1. No Zapper."]);
   assert.deepEqual(notes("Apply X.ips to a copy of your ROM using:\n- Lunar IPS\n\nSave the patched ROM as X.nes and enjoy."), []);
+  // Unusual wording is never dropped.
+  for (const line of ["Apply A.ips to a copy of your original ROM (it must have a header) using Floating IPS.",
+    "Apply optional/B.ips to a copy of the already patched ROM if you want B.", "Save the patched ROM as A.nes. It needs a mapper 4 cart."])
+    assert.deepEqual(notes(line), [line]);
+  assert.deepEqual(notes("- On a flash cart, turn off the header option."), ["On a flash cart, turn off the header option."]);
   assert.deepEqual(parseReadme("Title\n\nIntro.").patchNotes, []);
 });
 
