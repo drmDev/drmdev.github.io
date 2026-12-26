@@ -66,7 +66,7 @@ When the hack is out, close the issue and put `request: <issue number>` in the h
 
 ### Votes
 
-The arrows in the queue use a small vote counter on Cloudflare's free plan, in `votes/`. A vote belongs to the issue number, so changing an issue's title keeps its votes. When the counter can't be reached, the queue shows without arrows.
+The votes in the queue are kept by a small vote counter on Cloudflare's free plan, in `votes/`. A vote belongs to the issue number, so changing an issue's title keeps its votes. When the counter can't be reached, the queue is a plain list without voting.
 
 - To change it: edit `votes/worker.js`, then run `npm run deploy` in `votes/`. Pushing to `main` doesn't update it.
 - To try it in the preview: run `npm install` once and then `npm start` in `votes/`, next to `preview.bat`. Those votes stay on this PC.
