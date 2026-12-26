@@ -17,7 +17,7 @@ layout: base.njk
 <div class="shots">
 {% if clip %}<video src="/assets/shots/{{ page.fileSlug }}/{{ clip }}" controls muted loop playsinline preload="metadata"></video>{% endif %}
 {%- for s in shots %}
-<img src="/assets/shots/{{ page.fileSlug }}/{{ s.file }}" alt="{{ s.alt }}" width="512" height="{{ 478 if console == 'SNES' else 480 }}"{% if loop.index > 1 %} loading="lazy"{% endif %}>
+<img src="/assets/shots/{{ page.fileSlug }}/{{ s.file }}" alt="{{ s.alt }}" width="512" height="{{ 480 if console == 'NES' else 478 }}"{% if loop.index > 1 %} loading="lazy"{% endif %}>
 {%- endfor %}
 {% if not shots and not clip %}<p>TODO: screenshot or clip</p>{% endif %}
 </div>
