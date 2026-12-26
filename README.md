@@ -64,6 +64,14 @@ Requests are issues in [RetroGameHacksNP](https://github.com/drmDev/RetroGameHac
 
 When the hack is out, close the issue and put `request: <issue number>` in the hack's page file. Changes to issues show on the site after the nightly rebuild or the next push.
 
+### Votes
+
+The arrows in the queue use a small vote counter on Cloudflare's free plan, in `votes/`. A vote belongs to the issue number, so changing an issue's title keeps its votes. When the counter can't be reached, the queue shows without arrows.
+
+- To change it: edit `votes/worker.js`, then run `npm run deploy` in `votes/`. Pushing to `main` doesn't update it.
+- To try it in the preview: run `npm install` once and then `npm start` in `votes/`, next to `preview.bat`. Those votes stay on this PC.
+- It reads the queue from the published site, so a new game can get votes a few minutes after it shows there.
+
 ## Change other things
 
 - Featured hacks on the home page: `featured` in `src/_data/site.json`. The first one gets the big spot, with its `video` if it has one.

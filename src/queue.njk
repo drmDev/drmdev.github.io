@@ -1,0 +1,5 @@
+---
+permalink: /queue.json
+eleventyExcludeFromCollections: true
+---
+[{% for r in requests.queued %}{{ r.number }}{% if not loop.last %}, {% endif %}{% endfor %}]

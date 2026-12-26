@@ -21,13 +21,18 @@ permalink: /whats-cooking/
 {%- endif %}{% endfor %}
 {%- if requests.queued.length %}
 <section class="block">
-  <div class="bar-title"><h2>In the queue</h2><span>In no particular order</span></div>
-  <ul class="queue">
+  <div class="bar-title"><h2>In the queue</h2><span class="order">In no particular order</span></div>
+  <div class="vote-note" hidden>
+    <p>Vote for as many games as you want. It helps me decide what's next, but in the end I go with what I feel like making.</p>
+    <p class="note">It's one vote per game for each IP address. Yours is only saved in scrambled form, so I can't see it. <strong role="status"></strong></p>
+  </div>
+  <ul class="queue" data-api="{{ site.votes }}">
   {%- for r in requests.queued %}
-    <li><h3>{{ r.game }}</h3><p>{{ r.console }}, {{ r.what }}</p></li>
+    <li data-number="{{ r.number }}"><div><h3>{{ r.game }}</h3><p>{{ r.console }}, {{ r.what }}</p></div></li>
   {%- endfor %}
   </ul>
 </section>
+<script type="module" src="/assets/votes.js"></script>
 {%- endif %}
 <section class="block">
   <div class="bar-title"><h2>You asked, it's out</h2></div>

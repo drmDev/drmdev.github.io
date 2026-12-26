@@ -1,0 +1,12 @@
+{
+  "name": "nescapeplan-votes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "wrangler d1 execute votes --local --file=schema.sql && wrangler dev --port 8787 --var SITE:http://localhost:8080 --var SECRET:local",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

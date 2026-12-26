@@ -1,0 +1,10 @@
+{
+  "name": "votes",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": { "SITE": "https://drmdev.github.io" },
+  // SECRET, the key for the voters' hashes, is only on Cloudflare: npx wrangler secret put SECRET. With another one, everybody can vote again.
+  "d1_databases": [{ "binding": "DB", "database_name": "votes", "database_id": "d5d77ce5-be24-4042-ab03-aa1508aa7243" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1", "simple": { "limit": 30, "period": 60 } }]
+}

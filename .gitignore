@@ -2,6 +2,7 @@
 node_modules/
 _site/
 .cache/
+.wrangler/
 *.log
 
 # Only for this PC
