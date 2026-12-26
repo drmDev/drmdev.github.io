@@ -27,7 +27,8 @@ function tempRepo(t) {
     tag: (name, day = "2026-12-21") => git(["tag", "-a", name, "-m", name], { GIT_COMMITTER_DATE: `${day}T12:00:00+0000` }),
   };
 }
-const readme = (intro) => `Title\n\n${intro}\n\nWHAT'S CHANGED\nAll.\n`;
+const readme = (intro, patched = "11111111") => `Title\n\n${intro}\n\nWHAT'S CHANGED\nAll.\n\nROM REQUIRED\n- CRC32: E9F806A9\n\nHOW TO PATCH\n- Patched CRC32: ${patched}\n`;
+const OLD_LAYOUT = "Title\n\nFEATURES\n--------\n1. All.\n\nROM REQUIRED\n------------\n  CRC32:    E9F806A9\n";
 const JACKAL = "games/nes/jackal/dist";
 
 test("same patch contents: readme from main", (t) => {
@@ -68,6 +69,59 @@ test("different patch contents: readme from the tag", (t) => {
   repo.write({ [`${JACKAL}/readme.txt`]: readme("Not out yet."), [`${JACKAL}/Jackal.ips`]: "PATCH2" });
   repo.commit();
   assert.deepEqual(loadHacks(repo.dir).jackal.intro, ["Released."]);
+});
+
+test("different patch contents: newest committed readme that goes with the released patch", (t) => {
+  const repo = tempRepo(t);
+  repo.write({ "jackal/dist/readme.txt": OLD_LAYOUT, "jackal/dist/Jackal.ips": "PATCH1" });
+  repo.commit();
+  repo.tag("jackal-v1.0");
+  repo.remove("jackal");
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Moved."), [`${JACKAL}/Jackal.ips`]: "PATCH1" });
+  repo.commit();
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Fixed wording.", "22222222") });
+  repo.commit();
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Not out yet.", "33333333"), [`${JACKAL}/Jackal.ips`]: "PATCH2" });
+  const check = () => {
+    const { jackal } = loadHacks(repo.dir);
+    assert.deepEqual(jackal.intro, ["Fixed wording."]);
+    assert.deepEqual(jackal.patched, ["22222222"]);
+    assert.equal(jackal.rom.crc32, "E9F806A9");
+  };
+  check(); // only rebuilt on disk
+  repo.commit();
+  check(); // committed
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Still not out.") });
+  repo.commit();
+  check();
+});
+
+for (const [what, change] of [
+  ["changed", (repo) => repo.write({ [`${JACKAL}/optional/Part.ips`]: "PART2" })],
+  ["added", (repo) => repo.write({ [`${JACKAL}/optional/Extra.ips`]: "EXTRA" })],
+  ["removed", (repo) => repo.remove(`${JACKAL}/optional/Part.ips`)],
+]) test(`optional patch ${what}: its readme stays off the site`, (t) => {
+  const repo = tempRepo(t);
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Released."), [`${JACKAL}/Jackal.ips`]: "PATCH1", [`${JACKAL}/optional/Part.ips`]: "PART" });
+  repo.commit();
+  repo.tag("jackal-v1.0");
+  change(repo);
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Not out yet.") });
+  repo.commit();
+  assert.deepEqual(loadHacks(repo.dir).jackal.intro, ["Released."]);
+});
+
+test("a readme without the ROM's CRC32 or WHAT'S CHANGED stops the build", (t) => {
+  const repo = tempRepo(t);
+  repo.write({ [`${JACKAL}/readme.txt`]: OLD_LAYOUT, [`${JACKAL}/Jackal.ips`]: "PATCH1" });
+  repo.commit();
+  repo.tag("jackal-v1.0");
+  assert.throws(() => loadHacks(repo.dir), /readme\.txt has no .*CRC32.* and no WHAT'S CHANGED/);
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("Not out yet."), [`${JACKAL}/Jackal.ips`]: "PATCH2" });
+  repo.commit();
+  assert.throws(() => loadHacks(repo.dir), /in jackal-v1\.0 has no .*CRC32/); // nothing newer goes with v1.0
+  repo.write({ [`${JACKAL}/readme.txt`]: readme("x").replace("WHAT'S CHANGED", "NEWS"), [`${JACKAL}/Jackal.ips`]: "PATCH1" });
+  assert.throws(() => loadHacks(repo.dir), /WHAT'S CHANGED/);
 });
 
 test("finds the tag's readme at the old path", (t) => {
