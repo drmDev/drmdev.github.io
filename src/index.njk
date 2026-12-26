@@ -3,13 +3,14 @@ layout: base.njk
 title: NescapePlan
 permalink: /
 ---
+{%- from "video.njk" import video %}
 {%- set hack = collections.hacks | bySlug(site.featured[0]) %}
 {%- set post = collections.posts[0] %}
 <section class="lead">
   <p class="flag">Featured hack</p>
   <h2><a href="{{ hack.url }}">{{ hack.data.title | replace(" - ", " ") }}</a></h2>
-  <div class="split">
-    <a class="pic" href="{{ hack.url }}"><img src="/assets/shots/{{ hack.fileSlug }}/{{ hack.data.shots[0].file }}" alt="{{ hack.data.shots[0].alt }}"></a>
+  <div class="split{% if hack.data.video %} wide{% endif %}">
+    {% if hack.data.video %}{{ video(hack.fileSlug, hack.data.video) }}{% else %}<a class="pic" href="{{ hack.url }}"><img src="/assets/shots/{{ hack.fileSlug }}/{{ hack.data.shots[0].file }}" alt="{{ hack.data.shots[0].alt }}"></a>{% endif %}
     <div>
       <p class="pitch">{{ hack.data.pitch }}</p>
       <p class="actions"><a class="button" href="{{ hack.url }}">Get the patch</a></p>

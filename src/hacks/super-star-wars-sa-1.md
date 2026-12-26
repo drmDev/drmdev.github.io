@@ -6,6 +6,9 @@ date: 2026-12-22
 release: ssw-original-v1.0
 patch: "Super Star Wars - SA-1.ips"
 pitch: "Remember all those slowdowns in Super Star Wars? Now they're gone."
+video:
+  youtube: "Cp4zADxZKcQ"
+  title: "Super Star Wars SA-1 promo"
 shots:
   - file: landspeeder.png
     alt: "The landspeeder stage"

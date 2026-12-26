@@ -1,6 +1,7 @@
 ---
 layout: base.njk
 ---
+{%- from "video.njk" import video as player %}
 {%- set zip = site.repo + "/releases/download/" + release + "/" + release + ".zip" %}
 {%- set bug = site.repo + "/issues/new?title=" + ("[" + title + " " + (version or "") + "] " | urlencode) + "&body=" + ("What happened:\n\nWhere in the game (stage, 1 or 2 players):\n\nEmulator or console:\n\nPatch version: " + (version or "") | urlencode) %}
 {%- macro todo(what) %}TODO: {{ what }}{% endmacro %}
@@ -15,11 +16,12 @@ layout: base.njk
   </p>
 </header>
 <div class="shots">
+{% if video %}{{ player(page.fileSlug, video) }}{% endif %}
 {% if clip %}<video src="/assets/shots/{{ page.fileSlug }}/{{ clip }}" controls muted loop playsinline preload="metadata"></video>{% endif %}
 {%- for s in shots %}
 <img src="/assets/shots/{{ page.fileSlug }}/{{ s.file }}" alt="{{ s.alt }}" width="512" height="{{ 480 if console == 'NES' else 478 }}"{% if loop.index > 1 %} loading="lazy"{% endif %}>
 {%- endfor %}
-{% if not shots and not clip %}<p>TODO: screenshot or clip</p>{% endif %}
+{% if not shots and not clip and not video %}<p>TODO: screenshot or clip</p>{% endif %}
 </div>
 <div class="text">
 {{ content | keys | safe }}

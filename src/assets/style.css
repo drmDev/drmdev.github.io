@@ -54,6 +54,13 @@ h2 a:hover, .card h3 a:hover { background: none; color: var(--red); }
 .pic img { width: 100%; height: auto; aspect-ratio: 256 / 222; object-fit: cover; image-rendering: pixelated; }
 .split .pic img { aspect-ratio: auto; image-rendering: auto; }
 .pic:hover { background: none; outline: 4px solid var(--red); }
+.video, .video a, .video img, .video iframe { display: block; width: 100%; }
+.video a { position: relative; }
+.video img, .video iframe { height: auto; aspect-ratio: 16 / 9; border: 0; }
+.video .play { position: absolute; left: 1rem; bottom: 1rem; width: 5rem; height: 3.5rem; background: var(--red); border: 3px solid var(--paper); }
+.video .play::after { content: ""; position: absolute; inset: 0; width: 1.4rem; height: 1.6rem; margin: auto; background: var(--paper); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.video a:hover { background: none; outline: 4px solid var(--red); }
+.video a:hover .play { background: var(--ink); }
 .block { margin-top: 3rem; }
 .bar-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; margin-bottom: 1.25rem; padding: .6rem 1rem .6rem .8rem; background: var(--ink); color: var(--paper); font-weight: 800; }
 .bar-title h2 { color: var(--yellow); font-size: 1.5rem; }
@@ -63,7 +70,7 @@ h2 a:hover, .card h3 a:hover { background: none; color: var(--red); }
 .card h3 a { text-decoration: none; }
 .card p { margin-top: .4rem; max-width: 40rem; }
 @media (min-width: 34rem) { .card { grid-template-columns: 16rem 1fr; } }
-@media (min-width: 56rem) { .split { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 56rem) { .split { grid-template-columns: 1fr 1fr; } .split.wide { grid-template-columns: 3fr 2fr; } }
 @media (min-width: 68rem) { .cards { grid-template-columns: 1fr 1fr; } }
 
 /* Buttons */
@@ -109,7 +116,7 @@ h2 a:hover, .card h3 a:hover { background: none; color: var(--red); }
 .hack { display: grid; gap: 2rem 3.5rem; }
 .hack .pitch { margin-top: 1rem; }
 .shots { display: grid; gap: .75rem; align-content: start; }
-.shots img, .shots video { display: block; width: 100%; max-width: 512px; height: auto; image-rendering: pixelated; }
+.shots > img, .shots > video { display: block; width: 100%; max-width: 512px; height: auto; image-rendering: pixelated; }
 @media (max-width: 55.99rem) { .shots { grid-template-columns: repeat(2, 1fr); } .shots > :first-child { grid-column: 1 / -1; } .shots > :nth-child(2):last-child { grid-column: 1 / -1; } }
 @media (min-width: 56rem) { .hack { grid-template-columns: minmax(0, 1fr) 24rem; } .hack header { grid-column: 1 / -1; } .shots { grid-column: 2; grid-row: 2; } .text { grid-column: 1; grid-row: 2; } }
 
