@@ -3,6 +3,9 @@ hack: ssw-original
 game: "Super Star Wars"
 console: SNES
 pitch: "Remember all those slowdowns in Super Star Wars? Now they're gone."
+video:
+  youtube: "Cp4zADxZKcQ"
+  title: "Super Star Wars SA-1 promo"
 shots:
   - file: landspeeder.png
     alt: "The landspeeder stage"

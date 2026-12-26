@@ -35,6 +35,7 @@ To edit a post, edit its file. A post that is not ready goes in `drafts/`: it is
 | `pitch` | One or two sentences. Also shown in Discord |
 | `list_pitch` | Optional: shorter text for the hacks page only, for example `Same` |
 | `shots` | Screenshots, each with a short description (`alt`). The files go in `src/assets/shots/<file name>/` |
+| `video` | Optional: a YouTube video. `youtube` is the code after `watch?v=` and `title` says what it is. Save its picture as `video.jpg` (16:9) with the screenshots |
 | `clip` | Optional: an .mp4 in the same folder, under 5 MB |
 | `rom` | Game, format, size and checksums of the original ROM |
 | `rom: patched` | CRC32 of the patched ROM, so "Check your ROM" can say it's already patched. `release.py` prints it (`-> CRC32 ...`). More than one patch in the zip: list them all |
@@ -48,7 +49,7 @@ Anything you leave out shows as a red TODO on the page. You can also write `TODO
 
 ## Change other things
 
-- Featured hacks on the home page: `featured` in `src/_data/site.json`. The first one gets the big spot.
+- Featured hacks on the home page: `featured` in `src/_data/site.json`. The first one gets the big spot, with its `video` if it has one.
 - Sections and order of the hacks page: `groups` in `src/_data/site.json`. A new hack shows at the top under "New" until you add it to one.
 - The check mark and X of "Check your ROM": `rom-right.png` and `rom-wrong.png` in `src/assets/`. They are 64 by 64 pixels and show at half that size, on black.
 - Colors: the top of `src/assets/style.css`.

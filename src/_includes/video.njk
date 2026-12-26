@@ -1,0 +1,7 @@
+{# A hack's YouTube video: a picture with a play button. YouTube only loads after a click; without JavaScript it is a link. #}
+{%- macro video(slug, v) %}
+<div class="video" data-id="{{ v.youtube }}" data-title="{{ v.title }}">
+  <a href="https://www.youtube.com/watch?v={{ v.youtube }}" aria-label="Play video: {{ v.title }}"><img src="/assets/shots/{{ slug }}/video.jpg" alt="" width="960" height="540"><span class="play" aria-hidden="true"></span></a>
+</div>
+<script type="module" src="/assets/video.js"></script>
+{%- endmacro %}
