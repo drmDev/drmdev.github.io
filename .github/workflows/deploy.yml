@@ -17,14 +17,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4 # the hacks: readmes, screenshots and release tags
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7 # the hacks: readmes, screenshots and release tags
         with:
           repository: drmDev/RetroGameHacksNP
           path: hacks-repo
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -34,8 +34,8 @@ jobs:
         env:
           HACKS_REPO: hacks-repo
           GITHUB_TOKEN: ${{ github.token }} # to read the game requests
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
