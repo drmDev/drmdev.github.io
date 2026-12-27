@@ -3,7 +3,6 @@ hack: tmnt-2-nes
 title: "TMNT II - Co-op (Human or AI)"
 game: "Teenage Mutant Ninja Turtles II: The Arcade Game"
 console: NES
-request: 2
 pitch: "Play the game in co-op with a friend or with the computer."
 shots:
   - file: stage1-ai-partner.png

@@ -17,10 +17,8 @@ permalink: /
     </div>
   </div>
 </section>
-{%- set cooking = requests.cooking %}{% set done = (collections.hacks | requested)[0] %}
-{%- if cooking.length or done %}
+{%- set cooking = requests.cooking %}{% set done = collections.hacks | newest %}
 <p class="now"><strong>{{ "Working on now:" if cooking.length else "Just out:" }}</strong> {% if cooking.length %}{% for r in cooking %}{{ r.game }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}<a href="{{ done.url }}">{{ done.data.title | shortName }}</a>{% endif %} <a class="more" href="/whats-cooking/">See what's cooking</a></p>
-{%- endif %}
 <section class="block">
   <div class="bar-title"><h2>More to try</h2><a href="/hacks/">See all {{ collections.hacks.length }} hacks</a></div>
   <div class="cards">

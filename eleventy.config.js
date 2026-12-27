@@ -52,8 +52,8 @@ export default function (config) {
     const listed = groups.map((g) => ({ name: g.name, hacks: g.hacks.map(take) }));
     return [{ name: "New", hacks: [...bySlug.values()].sort((a, b) => b.data.released.localeCompare(a.data.released)) }, ...listed].filter((g) => g.hacks.length);
   });
-  // Hacks that someone asked for, newest release first.
-  config.addFilter("requested", (items) => items.filter((h) => h.data.request).sort((a, b) => hacks[b.data.hack].time - hacks[a.data.hack].time));
+  // The hack with the newest release.
+  config.addFilter("newest", (items) => items.toSorted((a, b) => hacks[b.data.hack].time - hacks[a.data.hack].time)[0]);
   config.addFilter("shortName", (title) => title.split(" - ")[0].replace(/ \([^)]*\)$/, "")); // the console shows next to it
   // The picture of a game in progress, if there is one.
   config.addFilter("cookingPic", (number) => fs.existsSync(`src/assets/cooking/${number}.png`) && `/assets/cooking/${number}.png`);

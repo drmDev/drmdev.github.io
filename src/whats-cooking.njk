@@ -5,7 +5,6 @@ description: What NescapePlan is working on now, and the games people asked for.
 section: cooking
 permalink: /whats-cooking/
 ---
-{%- set done = collections.hacks | requested %}
 <h1>What's Cooking</h1>
 <p class="intro">I'm constantly working on new hacks, and a lot of them start with someone asking for a game. If there's one you want me to do next, leave me a comment (<a href="https://retrogametalk.com/forums/romhacking-talk.84/">RetroGameTalk</a>, {{ site.discord }} on Discord, or <a href="https://www.youtube.com/@nescapeplan9494">YouTube</a>).</p>
 {%- for r in requests.cooking %}{% set pic = r.number | cookingPic %}
@@ -13,12 +12,12 @@ permalink: /whats-cooking/
   {% if pic %}<img src="{{ pic }}" alt="">{% endif %}
   <div><p class="flag">Working on it now</p><h2>{{ r.game }}</h2><p class="pitch">{{ r.what }}, {{ r.console }}</p></div>
 </section>
-{%- else %}{% if done.length %}{% set h = done[0] %}
+{%- else %}{% set h = collections.hacks | newest %}
 <section class="stove">
   <a class="pic" href="{{ h.url }}"><img src="{{ h.data.shots[0].file | shot(h.data.hack, h.fileSlug) }}" alt="{{ h.data.shots[0].alt }}"></a>
   <div><p class="flag">Just out</p><h2><a href="{{ h.url }}">{{ h.data.title | shortName }}</a></h2><p class="pitch">{{ h.data.pitch }}</p><p class="actions"><a class="button" href="{{ h.url }}">Get the patch</a></p></div>
 </section>
-{%- endif %}{% endfor %}
+{%- endfor %}
 {%- if requests.queued.length %}
 <section class="block">
   <div class="bar-title"><h2>In the queue</h2></div>

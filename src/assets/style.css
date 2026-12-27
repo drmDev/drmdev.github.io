@@ -121,7 +121,6 @@ button.game[aria-pressed="true"] { background: var(--red); border-color: var(--r
 .list td p { margin-top: .25rem; max-width: 44em; font-size: 1rem; line-height: 1.45; }
 .list td:nth-child(2) { font-weight: 800; }
 .list td:last-child { padding-right: 0; }
-.tag { display: inline-block; padding: .1rem .45rem; background: var(--yellow); font-size: .875rem; font-weight: 800; line-height: 1.35; vertical-align: .2em; }
 .group td:last-child { padding-right: 1rem; }
 .group .bar + tr td { border-top: 0; }
 .group .bar th:first-child { padding-left: .8rem; color: var(--yellow); font-size: 1.25rem; font-weight: 900; font-style: italic; font-stretch: 125%; letter-spacing: -.03em; }
