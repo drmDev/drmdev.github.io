@@ -1,6 +1,5 @@
 ---
 hack: super-c
-game: "Super C"
 console: NES
 list_pitch: "Same"
 shots:

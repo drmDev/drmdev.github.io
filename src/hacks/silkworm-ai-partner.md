@@ -1,6 +1,5 @@
 ---
 hack: silkworm
-game: "Silkworm"
 console: NES
 shots:
   - file: stage4-ai-partner.png

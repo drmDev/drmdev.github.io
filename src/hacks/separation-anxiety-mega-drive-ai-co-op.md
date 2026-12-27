@@ -1,6 +1,5 @@
 ---
 hack: sanxiety
-game: "Venom / Spider-Man: Separation Anxiety"
 console: Mega Drive / Genesis
 pitch: "Play Venom / Spider-Man: Separation Anxiety in co-op with a friend or with the computer, and start from any stage."
 shots:

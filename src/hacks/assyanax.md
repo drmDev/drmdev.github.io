@@ -1,6 +1,5 @@
 ---
 hack: astyanax
-game: "Astyanax"
 console: NES
 pitch: "Astyanax? No. Assyanax. Same game. More cake."
 shots:

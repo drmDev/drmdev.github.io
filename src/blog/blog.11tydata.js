@@ -13,7 +13,6 @@ function summary(raw) {
 
 export default {
   layout: "post.njk",
-  tags: "posts",
   section: "blog",
   permalink: (d) => `/blog/${d.page.fileSlug}/`,
   eleventyComputed: {

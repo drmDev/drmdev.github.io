@@ -1,6 +1,5 @@
 ---
 hack: bad-dudes
-game: "Bad Dudes"
 console: NES
 pitch: "Two Bad Dudes are better than one! The NES version of Bad Dudes finally gets simultaneous two-player co-op."
 shots:

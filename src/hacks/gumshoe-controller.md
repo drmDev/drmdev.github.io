@@ -1,6 +1,5 @@
 ---
 hack: gumshoe
-game: "Gumshoe"
 console: NES
 pitch: "Play Gumshoe (NES) with a normal controller. This hack adds an on-screen crosshair that you aim with the joypad."
 list_pitch: "Same"

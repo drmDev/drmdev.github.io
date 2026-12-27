@@ -5,7 +5,6 @@ const repo = (d) => d.hacksRepo?.[d.hack];
 
 export default {
   layout: "hack.njk",
-  tags: "hacks",
   section: "hacks",
   permalink: (d) => `/hacks/${d.page.fileSlug}/`,
   // From the hack's readme and release. The page file's own title, pitch and tested come first; Eleventy makes them "" when it has none.

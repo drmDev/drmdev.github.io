@@ -1,6 +1,5 @@
 ---
 hack: duck-hunt
-game: "Duck Hunt"
 console: NES
 pitch: "Everyone remembers this classic game. Now you can play it with a controller instead of a light gun."
 shots:

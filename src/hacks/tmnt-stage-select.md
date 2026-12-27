@@ -1,7 +1,6 @@
 ---
 hack: tmnt1
 title: "TMNT - Stage Select"
-game: "Teenage Mutant Ninja Turtles"
 console: NES
 list_pitch: "Same"
 shots:

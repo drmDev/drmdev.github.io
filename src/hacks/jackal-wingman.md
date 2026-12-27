@@ -1,6 +1,5 @@
 ---
 hack: jackal
-game: "Jackal"
 console: NES
 shots:
   - file: stage4-cpu-partner.png

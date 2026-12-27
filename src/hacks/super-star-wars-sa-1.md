@@ -1,6 +1,5 @@
 ---
 hack: ssw-original
-game: "Super Star Wars"
 console: SNES
 pitch: "Remember all those slowdowns in Super Star Wars? Now they're gone."
 video:

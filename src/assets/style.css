@@ -127,16 +127,13 @@ button.game[aria-pressed="true"] { background: var(--red); border-color: var(--r
 .group + .group::before { content: ""; display: block; height: 2rem; }
 @media (max-width: 47rem) {
   .bar th:not(:first-child) { display: none; }
-  .list, .list tbody, .list caption { display: block; }
+  .list, .list tbody { display: block; }
   .list tr { display: flex; flex-wrap: wrap; gap: 0 1rem; padding: .9rem 0; border-top: 1px solid var(--ink); }
   .list .bar { padding: 0; border: 0; background: var(--ink); }
   .group .bar + tr { border-top: 0; }
   .list td { padding: 0; border: 0; font-size: .9375rem; }
   .list td:first-child { flex-basis: 100%; margin-bottom: .35rem; }
 }
-
-.notify { margin-top: 3rem; }
-.notify + p { max-width: 40rem; }
 
 /* A hack's page: text on the left, pictures down the right */
 .hack { display: grid; gap: 2rem 3.5rem; }
@@ -174,7 +171,6 @@ button.game[aria-pressed="true"] { background: var(--red); border-color: var(--r
 .rom td { overflow-wrap: anywhere; }
 @media (max-width: 30rem) { .keys div { grid-template-columns: 1fr; } .rom th { width: 6.5rem; } }
 .check { display: flex; flex-wrap: wrap; align-items: stretch; gap: .75rem; }
-.check[hidden] { display: none; }
 .check label { position: relative; }
 .check input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 0; cursor: pointer; }
 .check label:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }

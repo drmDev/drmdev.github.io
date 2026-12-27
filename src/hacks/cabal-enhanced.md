@@ -1,6 +1,5 @@
 ---
 hack: cabal
-game: "Cabal"
 console: NES
 pitch: "Quick, steady aiming and co-op with a friend or with the computer for the NES version of Cabal."
 shots:

@@ -36,7 +36,7 @@ On the PC the two repositories sit side by side: `C:\Code\RetroGameHacks` and `C
 | Line | What goes there |
 | --- | --- |
 | `hack` | The game's folder name in RetroGameHacks, for example `jackal` |
-| `game`, `console` | `console` makes the filter button, for example NES or SNES |
+| `console` | Makes the filter button, for example NES or SNES |
 | `shots` | Screenshots: `file` is a name in the game's `screenshots/` folder, `alt` a short description |
 | `credits` | Who made what. A CREDITS section in the readme shows below it |
 | `title`, `pitch` | Optional: other text than the readme's first line and intro. The pitch is also shown in Discord |

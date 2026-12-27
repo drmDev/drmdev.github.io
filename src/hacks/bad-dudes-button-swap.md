@@ -1,6 +1,5 @@
 ---
 hack: bad-dudes-button-swap
-game: "Bad Dudes"
 console: NES
 shots:
   - file: jump-kick.png

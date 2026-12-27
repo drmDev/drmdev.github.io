@@ -1,6 +1,5 @@
 ---
 hack: batman
-game: "Batman: The Video Game"
 console: NES
 list_pitch: "Same"
 shots:

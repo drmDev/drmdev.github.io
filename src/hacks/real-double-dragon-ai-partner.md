@@ -1,6 +1,5 @@
 ---
 hack: double-dragon
-game: "Double Dragon"
 console: NES
 pitch: "Corpse Grinder’s Real Double Dragon co-op hack: play with a friend or, new here, with the computer."
 shots:

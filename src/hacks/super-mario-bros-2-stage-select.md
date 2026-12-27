@@ -1,6 +1,5 @@
 ---
 hack: smb2
-game: "Super Mario Bros. 2"
 console: NES
 list_pitch: "DWISOTT"
 shots:

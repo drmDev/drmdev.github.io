@@ -1,6 +1,5 @@
 ---
 hack: dub-dragon2
-game: "Double Dragon II: The Revenge"
 console: NES
 pitch: "Play Double Dragon II's co-op with a friend or with an all-out computer partner."
 shots:

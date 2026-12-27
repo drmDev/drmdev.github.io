@@ -1,4 +1,3 @@
-import rss from "@11ty/eleventy-plugin-rss";
 import { card, siteIcon } from "./lib/card.js";
 import { loadHacks, repoPath } from "./lib/hacks-repo.js";
 import { checkPages, copyShot } from "./lib/pages.js";
@@ -8,7 +7,6 @@ const OUT = "_site";
 const newestFirst = (a, b) => b.date - a.date || b.inputPath.localeCompare(a.inputPath);
 
 export default function (config) {
-  config.addPlugin(rss);
   config.addPassthroughCopy({ "src/assets": "assets" });
   config.addWatchTarget("./lib/");
   config.addWatchTarget(`${repoPath().replaceAll("\\", "/")}/games/*/*/dist/readme.txt`);
@@ -34,7 +32,6 @@ export default function (config) {
     const m = md.match(/!\[([^\]]*)\]\(([^)\s]+)\)/);
     return m && { alt: m[1], src: m[2] };
   });
-  config.addFilter("withoutTitle", (html) => html.replace(/<h1[^>]*>.*?<\/h1>/s, ""));
   config.addFilter("bySlug", (items, slug) => {
     const hit = items.find((i) => i.fileSlug === slug);
     if (!hit) throw new Error(`site.json: no hack called "${slug}"`);

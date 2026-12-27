@@ -1,6 +1,5 @@
 ---
 hack: wild-gunman
-game: "Wild Gunman"
 console: NES
 pitch: "Play Wild Gunman (NES) with a normal controller. This hack lets you aim and shoot with the joypad."
 list_pitch: "Same"

@@ -1,6 +1,5 @@
 ---
 hack: rock-n-roll-racing
-game: "Rock N' Roll Racing"
 console: SNES
 shots:
   - file: bogmire-division-b.png
