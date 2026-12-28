@@ -1,8 +1,10 @@
 import { card, siteIcon } from "./lib/card.js";
 import { loadHacks, repoPath } from "./lib/hacks-repo.js";
+import { newTabs } from "./lib/links.js";
 import { checkPages, copyShot } from "./lib/pages.js";
 import fs from "node:fs";
 
+const site = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
 const OUT = "_site";
 const newestFirst = (a, b) => b.date - a.date || b.inputPath.localeCompare(a.inputPath);
 
@@ -63,6 +65,9 @@ export default function (config) {
   // "TODO: ..." anywhere in a page's text is shown as a visible note.
   config.addTransform("todo", function (html) {
     return this.page.outputPath?.endsWith(".html") ? html.replace(/(?<=>[^<]*)TODO:[^<]*/g, (t) => `<mark class="todo">${t.trim()}</mark>`) : html;
+  });
+  config.addTransform("newTabs", function (html) {
+    return this.page.outputPath?.endsWith(".html") ? newTabs(html, site.url) : html;
   });
   config.on("eleventy.before", () => siteIcon(`${OUT}/assets`));
 
