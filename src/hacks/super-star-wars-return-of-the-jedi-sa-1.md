@@ -2,6 +2,9 @@
 hack: ssw-rotj
 console: SNES
 pitch: "Return of the Jedi without the slowdown, plus a stage select."
+video:
+  youtube: "P2dvEh1fSl0"
+  title: "Return of the Jedi slowdown, before and after"
 shots:
   - file: millennium-falcon.png
     alt: "The Millennium Falcon inside the Death Star"
