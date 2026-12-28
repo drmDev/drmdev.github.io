@@ -1,6 +1,6 @@
 ---
 hack: sanxiety
-console: Mega Drive / Genesis
+console: Genesis
 pitch: "Play Venom / Spider-Man: Separation Anxiety in co-op with a friend or with the computer, and start from any stage."
 shots:
   - file: stage3-ai-partner.png

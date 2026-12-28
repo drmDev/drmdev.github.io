@@ -5,7 +5,7 @@ description: Who NescapePlan is, how the hacks are playtested, and how AI is use
 section: about
 permalink: /about/
 ---
-# About
+<h1 class="unseen">About</h1>
 
 <img class="me" src="/assets/about/derek-chess.jpg" alt="Derek smiling next to a chessboard, wearing a cap and an NES controller T-shirt" width="313" height="392">
 

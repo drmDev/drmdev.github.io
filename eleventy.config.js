@@ -54,7 +54,8 @@ export default function (config) {
   config.addFilter("shortName", (title) => title.split(" - ")[0].replace(/ \([^)]*\)$/, "")); // the console shows next to it
   // The picture of a game in progress, if there is one.
   config.addFilter("cookingPic", (number) => fs.existsSync(`src/assets/cooking/${number}.png`) && `/assets/cooking/${number}.png`);
-  config.addFilter("consoles", (hacks) => Object.entries(hacks.reduce((n, h) => ({ ...n, [h.data.console]: (n[h.data.console] ?? 0) + 1 }), {})).sort());
+  // Each console with its number of hacks, most hacks first.
+  config.addFilter("consoles", (hacks) => Object.entries(hacks.reduce((n, h) => ({ ...n, [h.data.console]: (n[h.data.console] ?? 0) + 1 }), {})).sort(([a, n], [b, m]) => m - n || a.localeCompare(b)));
 
   config.addCollection("hacks", (api) => api.getFilteredByGlob("src/hacks/*.md").sort((a, b) => a.fileSlug.localeCompare(b.fileSlug)));
   config.addCollection("posts", (api) => api.getFilteredByGlob("src/blog/*.md").sort(newestFirst));

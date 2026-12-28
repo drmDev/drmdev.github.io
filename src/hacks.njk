@@ -5,17 +5,17 @@ description: Every ROM hack by NescapePlan, with controls, the exact ROM you nee
 section: hacks
 permalink: /hacks/
 ---
-<h1>Hacks</h1>
+<h1 class="unseen">Hacks</h1>
 <div class="filter" role="group" aria-label="Filter by console" hidden>
-  <button type="button" data-show="" aria-pressed="true">All {{ collections.hacks.length }}</button>
+  <button type="button" data-show="" aria-pressed="true">All <span class="n">({{ collections.hacks.length }})</span></button>
   {%- for name, n in collections.hacks | consoles %}
-  <button type="button" data-show="{{ name }}" aria-pressed="false">{{ name }} {{ n }}</button>
+  <button type="button" data-show="{{ name }}" aria-pressed="false">{{ name }} <span class="n">({{ n }})</span></button>
   {%- endfor %}
 </div>
 <table class="list">
 {%- for g in collections.hacks | inGroups(site.groups) %}
 <tbody class="group">
-<tr class="bar"><th scope="rowgroup">{{ g.name }}</th><th>Console</th><th>Version</th><th>Released</th></tr>
+<tr class="bar"><th scope="rowgroup">{{ g.name }} <span class="n">({{ g.hacks.length }})</span></th><th>Console</th><th>Version</th><th>Released</th></tr>
 {%- for h in g.hacks %}
 <tr data-console="{{ h.data.console }}">
   <td><a href="{{ h.url }}">{{ h.data.title }}</a><p>{{ h.data.list_pitch or h.data.pitch }}</p></td>
@@ -32,7 +32,11 @@ permalink: /hacks/
     const btn = [...bar.children].find((b) => b.dataset.show.toLowerCase() === name.toLowerCase()) ?? bar.children[0];
     for (const b of bar.children) b.setAttribute("aria-pressed", b === btn);
     for (const i of items) i.hidden = btn.dataset.show !== "" && i.dataset.console !== btn.dataset.show;
-    for (const g of document.querySelectorAll(".group")) g.hidden = !g.querySelector("tr[data-console]:not([hidden])");
+    for (const g of document.querySelectorAll(".group")) {
+      const n = g.querySelectorAll("tr[data-console]:not([hidden])").length;
+      g.hidden = !n;
+      g.querySelector(".bar .n").textContent = `(${n})`;
+    }
     return btn.dataset.show.toLowerCase();
   };
   bar.hidden = false;
