@@ -7,13 +7,17 @@ video:
   youtube: "gBHr6lsLLjo"
   title: "TMNT III slowdown, before and after"
 shots:
+  - file: title-menu.png
+    alt: "Title screen with One Turtle, Two Turtles and Options"
+  - file: options-menu.png
+    alt: "Options menu with endless lives and 7 continues"
   - file: stage2-surfing.png
-    alt: "Two turtles surfing in stage 2"
-  - file: stage6-lasers.png
-    alt: "Michelangelo and Leonardo among the stage 6 lasers"
-  - file: stage7-throw.png
-    alt: "Raphael throws an enemy next to Leonardo in stage 7"
-  - file: title-stage-select.png
-    alt: "Title screen with stage 3 selected"
-credits: "Hack by NescapePlan."
+    alt: "Two Michelangelos fight a Foot soldier while surfing in stage 2"
+  - file: stage1-beach.png
+    alt: "Two Raphaels fight Foot soldiers on the beach in stage 1"
+  - file: stage6-technodrome.png
+    alt: "Leonardo and Donatello jump at Foot soldiers in the Technodrome"
+  - file: stage6-shredder.png
+    alt: "Donatello and Michelangelo against the light purple Shredder"
+credits: "Hack by NescapePlan. Turtle Swap by MetHy, Minor Fixes by SCD and rainponcho, Easy Options by Greyfield."
 ---
