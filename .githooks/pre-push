@@ -1,0 +1,6 @@
+#!/bin/sh
+# A push to main publishes the site: first try the build with the commit that is pushed.
+while read -r _ commit ref _; do
+  case "$commit" in *[!0]*) ;; *) continue ;; esac # a deleted branch
+  [ "$ref" != refs/heads/main ] || node lib/preflight.js --site "$commit" </dev/null || exit 1
+done

@@ -12,3 +12,9 @@ test("the nightly schedule is not in the workflow that publishes the site", () =
   assert.match(read("nightly.yml"), /^  schedule:/m);
   assert.match(read("nightly.yml"), /uses: \.\/\.github\/workflows\/deploy\.yml/);
 });
+
+test("publishing is tried a second time when GitHub Pages fails", () => {
+  const yml = read("deploy.yml");
+  assert.equal(yml.match(/uses: actions\/deploy-pages@/g).length, 2);
+  assert.match(yml, /id: retry\r?\n\s+if: steps\.deploy\.outcome == 'failure'/);
+});
