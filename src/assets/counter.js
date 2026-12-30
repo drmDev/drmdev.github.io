@@ -1,17 +1,30 @@
-// The visitor counter in the footer, like the ones on 1990s homepages. The number is made up: it starts at 500, goes up
-// by about 7 a day, and by one for each page this browser opens. Nothing is sent anywhere, so ad blockers have nothing to block.
-const START = 500;
-const PER_DAY = 7;
-const LAUNCH = Date.UTC(2026, 11, 25);
+// The visitor counter in the footer, like the ones on 1990s homepages. The number is a joke: each page load picks one
+// of these at random. Nothing is stored or sent anywhere, so ad blockers have nothing to block.
+const NUMBERS = [
+  "9999999", // the counter has lost its mind
+  "0006502", // the NES CPU
+  "00065816", // the SNES CPU
+  "00000256", // NES screen width
+  "00032768", // 32 KB
+  "00000008", // eight bits
+  "00000016", // sixteen bits
+  "00001985", // NES launch in North America
+  "00000069",
+  "00000420",
+  "00000067",
+  "00000666",
+  "00001337",
+  "00009001", // over 9000
+  "00008008",
+  "00080085",
+  "00001134", // upside down on a calculator
+  "00031415", // pi
+  "00000042", // life, the universe, and everything
+  "08675309", // Jenny's number
+  "05318008", // upside down on a calculator
+];
 
-let mine = 1;
-try {
-  mine += Number(localStorage.getItem("visits")) || 0;
-  localStorage.setItem("visits", mine);
-} catch { /* storage is turned off: every page is the first */ }
-
-const days = Math.max(0, (Date.now() - LAUNCH) / 864e5);
-const number = String(START + Math.floor(days * PER_DAY) + mine).padStart(7, "0");
+const number = NUMBERS[Math.floor(Math.random() * NUMBERS.length)];
 const box = document.querySelector(".counter");
 const digits = box.querySelector(".digits");
 digits.setAttribute("aria-label", Number(number));
