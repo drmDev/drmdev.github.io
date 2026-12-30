@@ -157,7 +157,8 @@ button.game[aria-pressed="true"] { background: var(--red); border-color: var(--r
 .post { font-size: clamp(1.125rem, 1.8vw, 1.3125rem); line-height: 1.6; } /* bigger on wide screens, where the lines are long */
 .post h1 { margin-bottom: 1.75rem; font-size: clamp(2.25rem, 6vw, 3.9rem); }
 .post img { display: block; width: 496px; max-width: 100%; height: auto; image-rendering: pixelated; } /* game screenshots at 2x */
-@media (min-width: 64rem) { .post p:has(> img:only-child) { float: right; margin: .4rem 0 1.5rem 2.5rem; } .post h2, .post .note { clear: both; } } /* beside the text when there is room */
+.post img + em { display: block; max-width: 496px; margin-top: .5rem; font-size: 1rem; line-height: 1.4; } /* a caption: the line in *stars* under a picture */
+@media (min-width: 64rem) { .post p:has(> img:only-child, > img + em:last-child) { float: right; margin: .4rem 0 1.5rem 2.5rem; } .post h2, .post .note { clear: both; } } /* beside the text when there is room */
 .post .me { width: 313px; image-rendering: auto; } /* the photo on the About page: beside the text when there is room */
 @media (min-width: 48rem) { .post .me { float: right; margin: 0 0 1.5rem 2.5rem; } .post .me + p { margin-top: 0; } .post .me ~ h2 { clear: none; } }
 .post .note { margin-top: 2.5rem; padding-top: .7rem; border-top: 1px solid var(--ink); }

@@ -19,7 +19,7 @@ description: Your own summary.
 ---
 ```
 
-To edit a post, edit its file. A post that is not ready goes in `drafts/`: it is not on the site or on GitHub. Move it to `src/blog/` to publish it. To add a picture, put it in `src/assets/blog/` and write `![what it shows](/assets/blog/picture.png)`.
+To edit a post, edit its file. A post that is not ready goes in `drafts/`: it is not on the site or on GitHub. Move it to `src/blog/` to publish it. To add a picture, put it in `src/assets/blog/` and write `![what it shows](/assets/blog/picture.png)`. For a caption, put `*The caption.*` on the line right below it.
 
 ## Hacks come from the other repository
 
