@@ -61,7 +61,7 @@ Requests are issues in [RetroGameHacksNP](https://github.com/drmDev/RetroGameHac
 - `cooking`: at the top, as what I'm working on now. For a picture, save it as `src/assets/cooking/<issue number>.png`. `python tools/common/cooking.py` in the hacks repository makes the issue and the picture. With no such issue, the newest release shows there instead.
 - Neither: not on the site.
 
-When the hack is out, close the issue. Changes to issues show on the site after the nightly rebuild or the next push.
+When the hack is out, close the issue. A change to a request's label or title, or closing it, publishes the site by itself and shows after a few minutes. `.github/workflows/website.yml` in the hacks repository does that with a token, the secret `WEBSITE_TOKEN` there. If the token has expired, that workflow fails and the change shows after the nightly rebuild or the next push.
 
 ### Votes
 
