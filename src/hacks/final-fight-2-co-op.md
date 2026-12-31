@@ -14,5 +14,7 @@ shots:
     alt: "Carlos strikes the boss Retu with Haggar beside him in Japan"
   - file: title-stage-select.png
     alt: "Title screen with stage 11, England 2, selected and an NP badge beside the menu"
+  - file: option-menu-friendly-fire.png
+    alt: "Option menu with the new last line, FRIENDLY FIRE, switched on"
 credits: "Hack by NescapePlan."
 ---
