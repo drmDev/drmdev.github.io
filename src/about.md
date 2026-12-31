@@ -27,4 +27,4 @@ I'm just as picky about the text on this site. I talk it out loud to make sure i
 
 ## Get in touch
 
-Found a bug? [Report it on GitHub](https://github.com/drmDev/RetroGameHacksNP/issues) or message NescapePlan on Discord.
+Found a bug or have a suggestion? [Report it on GitHub](https://github.com/drmDev/RetroGameHacksNP/issues).
